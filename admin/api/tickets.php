@@ -18,6 +18,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
+requireApiAuth();
+
 $method = $_SERVER['REQUEST_METHOD'];
 $db = getDB();
 

@@ -8,7 +8,7 @@ require_once __DIR__ . '/functions.php';
             <i class="fas fa-bars"></i>
         </button>
         <div class="header-logo">
-            <img src="<?php echo asset_path('assets/images/Logo_Code4U.png'); ?>" alt="Code4U" class="header-logo-img">
+            <img src="<?php echo asset_path('assets/images/logo.png'); ?>" alt="Code4U" class="header-logo-img">
         </div>
     </div>
     

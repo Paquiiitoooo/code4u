@@ -92,7 +92,7 @@ Ce message a été envoyé depuis le site Code4U.
 " . ($isLocal ? "\n[EN MODE DÉVELOPPEMENT - Email non envoyé]" : "");
 
 // Fonction d'envoi d'email adaptée pour le développement local
-function sendContactEmail($to, $subject, $body) {
+function sendContactEmail($to, $subject, $body, $replyTo) {
     if (EMAIL_DEV_MODE) {
         // Mode développement: logger l'email
         $logDir = dirname(EMAIL_LOG_FILE);
@@ -114,7 +114,7 @@ function sendContactEmail($to, $subject, $body) {
         // Mode production: envoyer l'email
         $headers = [
             'From: Code4U <noreply@code4u.fr>',
-            'Reply-To: ' . ($_POST['email'] ?? 'noreply@code4u.fr'),
+            'Reply-To: ' . $replyTo,
             'X-Mailer: PHP/' . phpversion(),
             'MIME-Version: 1.0',
             'Content-Type: text/plain; charset=UTF-8'
@@ -125,7 +125,7 @@ function sendContactEmail($to, $subject, $body) {
 }
 
 // Send email
-$mailSent = sendContactEmail($to, $subject, $emailBody);
+$mailSent = sendContactEmail($to, $subject, $emailBody, $email);
 
 // Prepare response
 if ($mailSent) {

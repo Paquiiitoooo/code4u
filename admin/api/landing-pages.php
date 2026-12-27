@@ -18,8 +18,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 $method = $_SERVER['REQUEST_METHOD'];
-$db = getDB();
 $action = $_GET['action'] ?? $_POST['action'] ?? '';
+
+// Seule la lecture d'une page publiée est publique
+if ($method !== 'GET' || $action !== 'public') {
+    requireApiAuth();
+}
+
+$db = getDB();
 
 try {
     switch ($method) {

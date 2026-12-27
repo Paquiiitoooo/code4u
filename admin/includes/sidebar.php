@@ -6,7 +6,7 @@ require_once __DIR__ . '/functions.php';
 <aside class="admin-sidebar">
     <div class="sidebar-header">
         <div class="sidebar-header-content">
-            <img src="<?php echo asset_path('assets/images/Logo_Code4U.png'); ?>" alt="Code4U" class="sidebar-logo">
+            <img src="<?php echo asset_path('assets/images/logo.png'); ?>" alt="Code4U" class="sidebar-logo">
             <h2>Admin Panel</h2>
         </div>
         <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Fermer le menu">

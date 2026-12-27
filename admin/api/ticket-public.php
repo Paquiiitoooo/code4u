@@ -34,7 +34,7 @@ try {
     }
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['success' => false, 'message' => 'Erreur serveur. Veuillez réessayer.'], JSON_UNESCAPED_UNICODE);
     error_log("Ticket public API error: " . $e->getMessage());
 }
 
@@ -73,7 +73,7 @@ function handleGetTicket($db) {
     $messagesSql = "SELECT tm.*, a.full_name as admin_name
                     FROM ticket_messages tm
                     LEFT JOIN admins a ON tm.sender_id = a.id AND tm.sender_type = 'admin'
-                    WHERE tm.ticket_id = :ticket_id
+                    WHERE tm.ticket_id = :ticket_id AND tm.is_internal = 0
                     ORDER BY tm.created_at ASC";
     
     $messagesStmt = $db->prepare($messagesSql);
