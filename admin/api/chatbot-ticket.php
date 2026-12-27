@@ -14,7 +14,7 @@ try {
     require_once __DIR__ . '/../includes/functions.php';
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Erreur de configuration : ' . $e->getMessage()], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['success' => false, 'message' => 'Service momentanément indisponible.'], JSON_UNESCAPED_UNICODE);
     error_log("Chatbot ticket API config error: " . $e->getMessage());
     exit;
 }
@@ -283,12 +283,12 @@ try {
 
 } catch (PDOException $e) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Erreur base de données : ' . $e->getMessage()], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['success' => false, 'message' => 'Erreur serveur. Veuillez réessayer.'], JSON_UNESCAPED_UNICODE);
     error_log("Chatbot ticket API DB error: " . $e->getMessage() . "\n" . $e->getTraceAsString());
     exit;
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Erreur serveur : ' . $e->getMessage()], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['success' => false, 'message' => 'Erreur serveur. Veuillez réessayer.'], JSON_UNESCAPED_UNICODE);
     error_log("Chatbot ticket API error: " . $e->getMessage() . "\n" . $e->getTraceAsString());
     exit;
 }

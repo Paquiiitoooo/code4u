@@ -15,7 +15,7 @@ require_once __DIR__ . '/includes/functions.php';
     <div class="login-container">
         <div class="login-card">
             <div class="login-header">
-                <img src="<?php echo asset_path('assets/images/Logo_Code4U.png'); ?>" alt="Code4U" class="login-logo">
+                <img src="<?php echo asset_path('assets/images/logo.png'); ?>" alt="Code4U" class="login-logo">
                 <h1>Panel Administrateur</h1>
                 <p>Connectez-vous pour accéder au tableau de bord</p>
             </div>

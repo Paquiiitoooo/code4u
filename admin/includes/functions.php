@@ -253,7 +253,7 @@ function isValidEmail($email) {
  */
 function generateTicketEmailHTML($customerName, $ticketNumber, $accessCode, $siteUrl = 'https://code4u.fr') {
     // Utiliser contact@code4u.fr pour l'envoi
-    $logoUrl = $siteUrl . '/assets/images/Logo_Code4U.png';
+    $logoUrl = $siteUrl . '/assets/images/logo.png';
     
     $html = '<!DOCTYPE html>
 <html lang="fr">
@@ -423,6 +423,17 @@ function requireAuth() {
     if (!isAuthenticated()) {
         $loginUrl = (defined('BASE_PATH') ? BASE_PATH : '') . '/admin/login.php';
         header('Location: ' . $loginUrl);
+        exit;
+    }
+}
+
+/**
+ * Require an admin session on a JSON endpoint (401 instead of a redirect)
+ */
+function requireApiAuth() {
+    if (!isAuthenticated()) {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'message' => 'Non autorisé'], JSON_UNESCAPED_UNICODE);
         exit;
     }
 }

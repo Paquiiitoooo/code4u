@@ -17,13 +17,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
+requireApiAuth();
+
 $db = getDB();
 $action = $_GET['action'] ?? 'dashboard';
 
 try {
     switch ($action) {
         case 'dashboard':
-            getDashboardStats($db);
+            sendDashboardStats($db);
             break;
         case 'tickets':
             getTicketsStats($db);
@@ -38,14 +40,14 @@ try {
             getChartData($db);
             break;
         default:
-            getDashboardStats($db);
+            sendDashboardStats($db);
     }
 } catch (Exception $e) {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }
 
-function getDashboardStats($db) {
+function sendDashboardStats($db) {
     $stats = getDashboardStats($db);
     echo json_encode(['success' => true, 'data' => $stats]);
 }

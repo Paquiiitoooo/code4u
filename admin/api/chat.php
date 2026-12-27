@@ -18,16 +18,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-// Require authentication only for admin actions
-// Customer actions (sending messages) don't require auth
-$action = $_GET['action'] ?? $_POST['action'] ?? 'list';
-$requiresAuth = in_array($action, ['list', 'read']); // Only list and read require auth
+// Seule l'administration utilise cette API. Les clients passent par
+// ticket-public.php (code d'accès) ou client-portal.php (compte).
+requireApiAuth();
 
-if ($requiresAuth && !isAuthenticated()) {
-    http_response_code(401);
-    echo json_encode(['success' => false, 'message' => 'Unauthorized'], JSON_UNESCAPED_UNICODE);
-    exit;
-}
+$action = $_GET['action'] ?? $_POST['action'] ?? 'list';
 
 $db = getDB();
 
@@ -40,11 +35,9 @@ try {
             getChatList($db);
             break;
         case 'messages':
-            // Messages can be accessed by customers (no auth) or admins
             getChatMessages($db);
             break;
         case 'message':
-            // Sending messages - customers can send without auth
             sendChatMessage($db);
             break;
         case 'read':

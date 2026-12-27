@@ -7,6 +7,9 @@
     RewriteEngine On
     RewriteBase /
     
+    # Dossiers internes : jamais servis au public
+    RewriteRule ^(logs|database|docs)(/|$) - [F,L]
+    
     # Redirection HTTPS (si SSL activé)
     # RewriteCond %{HTTPS} off
     # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
@@ -22,7 +25,7 @@
     RewriteRule ^([^/]+)/?$ $1.html [L]
     
     # Protection des fichiers sensibles
-    <FilesMatch "\.(htaccess|htpasswd|ini|log|sql|md)$">
+    <FilesMatch "\.(htaccess|htpasswd|ini|log|sql|md|py|example|jsonl)$">
         Order Allow,Deny
         Deny from all
     </FilesMatch>
