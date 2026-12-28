@@ -993,3 +993,19 @@ select.wizard-input option { background: #ffffff; }
   .wizard-content { padding: 1.5rem 1rem 4.5rem; }
   .conf-actions { flex-direction: column; }
 }
+
+/* ── Envoi de la demande ──────────────────────────────────── */
+.submit-note { margin: 0.9rem 0 0; text-align: right; font-size: 0.85rem; color: #5c5a66; }
+.submit-error { text-align: right; }
+
+/* ── Choix du projet sur téléphone : cartes compactes ─────── */
+@media (max-width: 600px) {
+  .service-cards-grid { gap: 0.7rem; margin-bottom: 1rem; }
+  .service-card-select { display: grid; grid-template-columns: 44px 1fr; column-gap: 0.9rem; align-items: center; padding: 0.9rem 1rem; }
+  .service-card-select .scs-icon { grid-row: 1 / span 3; width: 44px; height: 44px; margin: 0; font-size: 1.1rem; }
+  .service-card-select h3 { margin: 0; padding-right: 1.75rem; }
+  .service-card-select .scs-desc { margin: 0.1rem 0; }
+  .service-card-select .scs-price { margin: 0; }
+  .wizard-nav { flex-wrap: wrap; gap: 0.75rem; }
+  .submit-note, .submit-error { text-align: center; }
+}

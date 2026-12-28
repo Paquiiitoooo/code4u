@@ -26,7 +26,7 @@
     <meta property="og:url" content="https://code4u.fr/">
     <meta property="og:title" content="Code4U - Développeur Informatique à Metz | Web & Logiciel">
     <meta property="og:description" content="Développeur informatique Metz : sites web 599€, logiciels sur mesure. Informaticien freelance Lorraine. Devis gratuit 24h.">
-    <meta property="og:image" content="https://code4u.fr/assets/images/logo-carre.png">
+    <meta property="og:image" content="https://code4u.fr/assets/images/partage-code4u.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="fr_FR">
@@ -38,7 +38,7 @@
     <meta property="twitter:url" content="https://code4u.fr/">
     <meta property="twitter:title" content="Développeur Informatique Metz | Code4U">
     <meta property="twitter:description" content="Développeur informatique à Metz : sites web, logiciels. Devis gratuit 24h.">
-    <meta property="twitter:image" content="https://code4u.fr/assets/images/logo-carre.png">
+    <meta property="twitter:image" content="https://code4u.fr/assets/images/partage-code4u.jpg">
     <meta name="twitter:label1" content="Tarif site vitrine">
     <meta name="twitter:data1" content="Dès 599€">
     
@@ -47,61 +47,22 @@
     
     <!-- Favicons : Google utilise de préférence une icône 48x48. Pour mettre à jour le logo dans les résultats de recherche : déposez un favicon.ico (48×48) à la racine du site puis demandez une réindexation dans Google Search Console. -->
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" href="/assets/images/logo-carre.png" sizes="48x48">
+    <link rel="icon" type="image/png" href="/assets/images/favicon-48.png" sizes="48x48">
     <link rel="icon" type="image/png" href="/assets/images/favicon-512x512.png" sizes="512x512">
-    <link rel="apple-touch-icon" href="/assets/images/logo-carre.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
     
     <!-- Performance : préchargement LCP / polices -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="assets/css/style.css" as="style">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/platform.css">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#14131a">
 </head>
 <body>
     <!-- Header Template -->
     <div id="header-placeholder"></div>
-
-    <!-- Loading Screen -->
-    <div class="loading-screen" id="loadingScreen">
-        <div class="loading-content">
-            <div class="loading-logo">
-                <img src="assets/images/logo.png" alt="Code4U" class="loading-logo-img">
-            </div>
-            <div class="loading-text">
-                <h2 class="loading-title">Bienvenue chez Code4U</h2>
-                <p class="loading-message">Nous préparons votre expérience...</p>
-            </div>
-            <div class="loading-progress">
-                <div class="loading-progress-bar"></div>
-            </div>
-        </div>
-    </div>
-    <script>
-        (function() {
-            function forceHideLoading() {
-                const ls = document.getElementById('loadingScreen');
-                if (ls) {
-                    ls.style.cssText = 'display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; z-index: -1 !important; position: fixed !important;';
-                    ls.classList.add('hidden');
-                    document.body.style.overflow = '';
-                    document.documentElement.style.overflow = '';
-                }
-            }
-            if (document.readyState === 'complete') {
-                setTimeout(forceHideLoading, 100);
-            } else {
-                window.addEventListener('load', function() {
-                    setTimeout(forceHideLoading, 100);
-                });
-            }
-            setTimeout(forceHideLoading, 3000);
-        })();
-    </script>
 
     <main id="main-content" role="main">
     <section class="hero hero-x" id="hero" aria-label="Présentation Code4U">
@@ -123,15 +84,16 @@
                         Voir les réalisations
                     </a>
                 </div>
+                <p class="hero-x__note">Site vitrine dès 599&nbsp;€ · Devis gratuit sous 24&nbsp;h · Sans engagement</p>
                 <div class="hero-x__trust">
                     <span class="hero-x__trust-label">Ils m'ont fait confiance</span>
                     <div class="hero-x__logos">
                         <span class="logo-chip"><img src="assets/images/chrono-pizza.png" alt="Chrono Pizza" loading="lazy"></span>
                         <span class="logo-chip"><img src="assets/images/oui-pneu.webp" alt="Oui Pneu" loading="lazy"></span>
-                        <span class="logo-chip"><img src="assets/images/kangal-kebab.png" alt="Kangal Kebab" loading="lazy"></span>
+                        <span class="logo-chip"><img src="assets/images/kangal-kebab.webp" alt="Kangal Kebab" loading="lazy"></span>
                         <span class="logo-chip"><img src="assets/images/and-studio.png" alt="And Studio" loading="lazy"></span>
                         <span class="logo-chip"><img src="assets/images/visioframe.png" alt="Visioframe" loading="lazy"></span>
-                        <span class="logo-chip"><img src="assets/images/pet-connect.png" alt="Pet Connect" loading="lazy"></span>
+                        <span class="logo-chip"><img src="assets/images/pet-connect.webp" alt="Pet Connect" loading="lazy"></span>
                     </div>
                 </div>
             </div>
@@ -198,6 +160,94 @@
                     <h3 class="story__step-title">On connecte tout</h3>
                     <p class="story__step-text">Devis, factures et paiements synchronisés avec votre gestion.</p>
                 </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Réalisations Section -->
+    <section class="work" id="realisations">
+        <span class="sec-glow sec-glow--right" data-parallax="-0.12" aria-hidden="true"></span>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Réalisations</span>
+                <h2 class="section-title">Des projets en ligne, pas des maquettes</h2>
+                <p class="section-subtitle">Quelques sites et applications livrés pour des commerces et des entreprises. Cliquez pour les voir en production.</p>
+            </div>
+            <div class="work-carousel" data-carousel="work">
+                <button class="work-carousel__control work-carousel__control--prev" type="button" aria-label="Réalisation précédente">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <div class="work-carousel__viewport">
+                    <div class="work-grid" id="workCarouselTrack">
+                <a href="https://www.chrono-pizza-pam.fr/" target="_blank" rel="noopener" class="work-card">
+                    <div class="work-card__media"><img src="assets/images/chrono-pizza.png" alt="Site Chrono Pizza" loading="lazy"></div>
+                    <div class="work-card__body">
+                        <span class="work-card__tag">Restauration</span>
+                        <h3 class="work-card__title">Chrono Pizza</h3>
+                        <p class="work-card__desc">Site de pizzeria avec commande en ligne : carte, panier et prise de commande directe depuis le mobile.</p>
+                        <div class="work-card__meta"><span><i class="fas fa-globe"></i> Site web</span><span><i class="fas fa-cart-shopping"></i> Commande en ligne</span></div>
+                    </div>
+                </a>
+                <a href="https://www.kangalkebab.com/" target="_blank" rel="noopener" class="work-card">
+                    <div class="work-card__media"><img src="assets/images/kangal-kebab.webp" alt="Site Kangal Kebab" loading="lazy"></div>
+                    <div class="work-card__body">
+                        <span class="work-card__tag">Restauration</span>
+                        <h3 class="work-card__title">Kangal Kebab</h3>
+                        <p class="work-card__desc">Vitrine de restaurant avec carte en ligne et informations pratiques, pensée pour la recherche locale et le mobile.</p>
+                        <div class="work-card__meta"><span><i class="fas fa-globe"></i> Site vitrine</span><span><i class="fas fa-utensils"></i> Carte en ligne</span></div>
+                    </div>
+                </a>
+                <a href="https://ouipneu.fr/" target="_blank" rel="noopener" class="work-card">
+                    <div class="work-card__media"><img src="assets/images/oui-pneu.webp" alt="Site Oui Pneu" loading="lazy"></div>
+                    <div class="work-card__body">
+                        <span class="work-card__tag">Automobile</span>
+                        <h3 class="work-card__title">Oui Pneu</h3>
+                        <p class="work-card__desc">Outil de devis pour la vente et le montage de pneus : le client choisit, estime puis envoie sa demande en ligne.</p>
+                        <div class="work-card__meta"><span><i class="fas fa-file-invoice"></i> Devis en ligne</span><span><i class="fas fa-car"></i> Automobile</span></div>
+                    </div>
+                </a>
+                <a href="https://adeline-instantphoto.fr/" target="_blank" rel="noopener" class="work-card">
+                    <div class="work-card__media work-card__media--cover"><img src="assets/images/instant-photo.webp" alt="Site Instant Photo, photographe à Metz" loading="lazy"></div>
+                    <div class="work-card__body">
+                        <span class="work-card__tag">Photographie · Metz</span>
+                        <h3 class="work-card__title">Instant Photo</h3>
+                        <p class="work-card__desc">Site de la photographe Adeline Fauchard : portfolio, tarifs, réservation de créneau en ligne et espace client.</p>
+                        <div class="work-card__meta"><span><i class="fas fa-camera"></i> Portfolio</span><span><i class="fas fa-calendar-check"></i> Réservation en ligne</span></div>
+                    </div>
+                </a>
+                <a href="https://and-studio.fr/" target="_blank" rel="noopener" class="work-card">
+                    <div class="work-card__media work-card__media--logo"><img src="assets/images/and-studio.png" alt="Site And Studio" loading="lazy"></div>
+                    <div class="work-card__body">
+                        <span class="work-card__tag">Design graphique</span>
+                        <h3 class="work-card__title">And Studio</h3>
+                        <p class="work-card__desc">Site vitrine de studio créatif : portfolio illustré, présentation des expertises et prise de contact fluide.</p>
+                        <div class="work-card__meta"><span><i class="fas fa-palette"></i> Portfolio</span><span><i class="fas fa-pen-nib"></i> Studio créatif</span></div>
+                    </div>
+                </a>
+                <a href="https://visioframe.com/" target="_blank" rel="noopener" class="work-card">
+                    <div class="work-card__media work-card__media--logo work-card__media--visioframe"><img src="assets/images/visioframe.png" alt="Site Visioframe" loading="lazy"></div>
+                    <div class="work-card__body">
+                        <span class="work-card__tag">Application · Luxembourg</span>
+                        <h3 class="work-card__title">Visioframe</h3>
+                        <p class="work-card__desc">Application senior connectée : carte interactive multi-pays, parcours d'abonnement et paiement Stripe.</p>
+                        <div class="work-card__meta"><span><i class="fas fa-map-location-dot"></i> Carte interactive</span><span><i class="fas fa-credit-card"></i> Stripe</span></div>
+                    </div>
+                </a>
+                <a href="https://pet-connect.fr/" target="_blank" rel="noopener" class="work-card">
+                    <div class="work-card__media work-card__media--logo work-card__media--petconnect"><img src="assets/images/pet-connect.webp" alt="Site Pet Connect" loading="lazy"></div>
+                    <div class="work-card__body">
+                        <span class="work-card__tag">Plateforme web</span>
+                        <h3 class="work-card__title">Pet Connect</h3>
+                        <p class="work-card__desc">Plateforme claire et responsive avec présentation du service, navigation rapide et parcours de contact optimisé.</p>
+                        <div class="work-card__meta"><span><i class="fas fa-globe"></i> Site web</span><span><i class="fas fa-mobile-screen"></i> Mobile-first</span></div>
+                    </div>
+                </a>
+                    </div>
+                </div>
+                <button class="work-carousel__control work-carousel__control--next" type="button" aria-label="Réalisation suivante">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </button>
+                <div class="work-carousel__dots" aria-label="Navigation des réalisations"></div>
             </div>
         </div>
     </section>
@@ -324,7 +374,7 @@
                     </span>
                 </a>
 
-                <a href="/#applications-web" class="service-card service-card--app" id="applications-web">
+                <a href="commander.html?service=webapp" class="service-card service-card--app" id="applications-web">
                     <div class="service-card__icon">
                         <i class="fas fa-window-restore"></i>
                     </div>
@@ -343,7 +393,7 @@
                         <span class="price-amount">1 199€</span>
                     </div>
                     <span class="service-card__cta">
-                        Découvrir
+                        Estimer mon application
                         <i class="fas fa-arrow-right"></i>
                     </span>
                 </a>
@@ -500,84 +550,6 @@
         </div>
     </section>    
 
-    <!-- Réalisations Section -->
-    <section class="work" id="realisations">
-        <span class="sec-glow sec-glow--right" data-parallax="-0.12" aria-hidden="true"></span>
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Réalisations</span>
-                <h2 class="section-title">Des projets en ligne, pas des maquettes</h2>
-                <p class="section-subtitle">Quelques sites et applications livrés pour des commerces et des entreprises. Cliquez pour les voir en production.</p>
-            </div>
-            <div class="work-carousel" data-carousel="work">
-                <button class="work-carousel__control work-carousel__control--prev" type="button" aria-label="Réalisation précédente">
-                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
-                </button>
-                <div class="work-carousel__viewport">
-                    <div class="work-grid" id="workCarouselTrack">
-                <a href="https://www.chrono-pizza-pam.fr/" target="_blank" rel="noopener" class="work-card">
-                    <div class="work-card__media"><img src="assets/images/chrono-pizza.png" alt="Site Chrono Pizza" loading="lazy"></div>
-                    <div class="work-card__body">
-                        <span class="work-card__tag">Restauration</span>
-                        <h3 class="work-card__title">Chrono Pizza</h3>
-                        <p class="work-card__desc">Site de pizzeria avec commande en ligne : carte, panier et prise de commande directe depuis le mobile.</p>
-                        <div class="work-card__meta"><span><i class="fas fa-globe"></i> Site web</span><span><i class="fas fa-cart-shopping"></i> Commande en ligne</span></div>
-                    </div>
-                </a>
-                <a href="https://www.kangalkebab.com/" target="_blank" rel="noopener" class="work-card">
-                    <div class="work-card__media"><img src="assets/images/kangal-kebab.png" alt="Site Kangal Kebab" loading="lazy"></div>
-                    <div class="work-card__body">
-                        <span class="work-card__tag">Restauration</span>
-                        <h3 class="work-card__title">Kangal Kebab</h3>
-                        <p class="work-card__desc">Vitrine de restaurant avec carte en ligne et informations pratiques, pensée pour la recherche locale et le mobile.</p>
-                        <div class="work-card__meta"><span><i class="fas fa-globe"></i> Site vitrine</span><span><i class="fas fa-utensils"></i> Carte en ligne</span></div>
-                    </div>
-                </a>
-                <a href="https://ouipneu.fr/" target="_blank" rel="noopener" class="work-card">
-                    <div class="work-card__media"><img src="assets/images/oui-pneu.webp" alt="Site Oui Pneu" loading="lazy"></div>
-                    <div class="work-card__body">
-                        <span class="work-card__tag">Automobile</span>
-                        <h3 class="work-card__title">Oui Pneu</h3>
-                        <p class="work-card__desc">Outil de devis pour la vente et le montage de pneus : le client choisit, estime puis envoie sa demande en ligne.</p>
-                        <div class="work-card__meta"><span><i class="fas fa-file-invoice"></i> Devis en ligne</span><span><i class="fas fa-car"></i> Automobile</span></div>
-                    </div>
-                </a>
-                <a href="https://and-studio.fr/" target="_blank" rel="noopener" class="work-card">
-                    <div class="work-card__media work-card__media--logo"><img src="assets/images/and-studio.png" alt="Site And Studio" loading="lazy"></div>
-                    <div class="work-card__body">
-                        <span class="work-card__tag">Design graphique</span>
-                        <h3 class="work-card__title">And Studio</h3>
-                        <p class="work-card__desc">Site vitrine de studio créatif : portfolio illustré, présentation des expertises et prise de contact fluide.</p>
-                        <div class="work-card__meta"><span><i class="fas fa-palette"></i> Portfolio</span><span><i class="fas fa-pen-nib"></i> Studio créatif</span></div>
-                    </div>
-                </a>
-                <a href="https://visioframe.com/" target="_blank" rel="noopener" class="work-card">
-                    <div class="work-card__media work-card__media--logo work-card__media--visioframe"><img src="assets/images/visioframe.png" alt="Site Visioframe" loading="lazy"></div>
-                    <div class="work-card__body">
-                        <span class="work-card__tag">Application · Luxembourg</span>
-                        <h3 class="work-card__title">Visioframe</h3>
-                        <p class="work-card__desc">Application senior connectée : carte interactive multi-pays, parcours d'abonnement et paiement Stripe.</p>
-                        <div class="work-card__meta"><span><i class="fas fa-map-location-dot"></i> Carte interactive</span><span><i class="fas fa-credit-card"></i> Stripe</span></div>
-                    </div>
-                </a>
-                <a href="https://pet-connect.fr/" target="_blank" rel="noopener" class="work-card">
-                    <div class="work-card__media work-card__media--logo work-card__media--petconnect"><img src="assets/images/pet-connect.png" alt="Site Pet Connect" loading="lazy"></div>
-                    <div class="work-card__body">
-                        <span class="work-card__tag">Plateforme web</span>
-                        <h3 class="work-card__title">Pet Connect</h3>
-                        <p class="work-card__desc">Plateforme claire et responsive avec présentation du service, navigation rapide et parcours de contact optimisé.</p>
-                        <div class="work-card__meta"><span><i class="fas fa-globe"></i> Site web</span><span><i class="fas fa-mobile-screen"></i> Mobile-first</span></div>
-                    </div>
-                </a>
-                    </div>
-                </div>
-                <button class="work-carousel__control work-carousel__control--next" type="button" aria-label="Réalisation suivante">
-                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                </button>
-                <div class="work-carousel__dots" aria-label="Navigation des réalisations"></div>
-            </div>
-        </div>
-    </section>
 
 
     <!-- FAQ — SEO (FAQPage) + objections -->
@@ -646,30 +618,37 @@
     
                 <form class="contact-form-col" id="contactForm" data-cta="contact_form" aria-label="Formulaire de demande de devis" action="" method="post">
                     <div class="form-group">
-                        <label for="name" class="sr-only">Nom</label>
-                        <input type="text" id="name" name="name" placeholder="Nom" required autocomplete="name">
+                        <label for="name">Nom</label>
+                        <input type="text" id="name" name="name" required autocomplete="name">
                     </div>
                     <div class="form-group">
-                        <label for="email" class="sr-only">Email</label>
-                        <input type="email" id="email" name="email" placeholder="Email" required autocomplete="email">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" required autocomplete="email">
                     </div>
                     <div class="form-group">
-                        <label for="service" class="sr-only">Type de projet</label>
-                        <select id="service" name="service" required aria-label="Type de projet">
-                            <option value="">Type de projet</option>
-                            <option value="site-vitrine">Site Vitrine (599€)</option>
-                            <option value="site-bdd">Site avec BDD (1 199€)</option>
-                            <option value="application-mobile">Application mobile native</option>
-                            <option value="logiciel">Logiciel sur mesure</option>
+                        <label for="phone">Téléphone <span class="form-optional">(facultatif, pour être rappelé)</span></label>
+                        <input type="tel" id="phone" name="phone" autocomplete="tel">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Type de projet</label>
+                        <select id="service" name="service" required>
+                            <option value="">Choisissez</option>
+                            <option value="site-vitrine">Site vitrine (dès 599 €)</option>
+                            <option value="e-commerce">Boutique en ligne (dès 1 490 €)</option>
+                            <option value="site-bdd">Application web, espace client (dès 1 199 €)</option>
+                            <option value="application-mobile">Application mobile (dès 1 990 €)</option>
+                            <option value="logiciel">Logiciel ou automatisation (dès 499 €)</option>
+                            <option value="a-definir">Je ne sais pas encore</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="message" class="sr-only">Votre message</label>
-                        <textarea id="message" name="message" rows="4" placeholder="Votre message" required aria-label="Votre message"></textarea>
+                        <label for="message">Votre projet en quelques mots</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Votre activité, ce que vous voulez obtenir, votre échéance" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block" data-cta="contact_submit" aria-label="Envoyer la demande de devis">
-                        Envoyer
+                    <button type="submit" class="btn btn-primary btn-block" data-cta="contact_submit">
+                        Demander mon devis gratuit
                     </button>
+                    <p class="form-privacy">Vos informations servent uniquement à répondre à votre demande. <a href="politique-confidentialite.html">Confidentialité</a></p>
                     <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
                 </form>
             </div>
@@ -701,10 +680,10 @@
       "@type": "LocalBusiness",
       "@id": "https://code4u.fr/#localbusiness",
       "name": "Code4U",
-      "image": "https://code4u.fr/assets/images/logo-carre.png",
+      "image": "https://code4u.fr/assets/images/favicon-512x512.png",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://code4u.fr/assets/images/logo-carre.png",
+        "url": "https://code4u.fr/assets/images/favicon-512x512.png",
         "width": 512,
         "height": 512
       },
@@ -740,6 +719,7 @@
         }
       ],
       "sameAs": [
+        "https://www.instagram.com/codeforyou.off/",
         "https://fr.linkedin.com/in/pac%C3%B4me-vantini-8a428423b",
         "https://github.com/code4u",
         "https://twitter.com/code4u"

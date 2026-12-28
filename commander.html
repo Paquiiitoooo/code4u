@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Commander mon projet — Code4U | Metz</title>
-    <meta name="description" content="Commandez votre site web ou logiciel en ligne. Devis instantané, réponse sous 24h. Code4U, développeur web à Metz.">
+    <title>Estimer mon projet — Code4U | Metz</title>
+    <meta name="description" content="Estimez votre site web ou logiciel en 2 minutes. Devis gratuit, réponse sous 24h. Code4U, développeur web à Metz.">
     <meta name="robots" content="noindex, follow">
-    <link rel="icon" type="image/png" href="assets/images/logo-carre.png">
+    <link rel="icon" type="image/png" href="assets/images/favicon-48.png" sizes="48x48">
     <meta name="theme-color" content="#14131a">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
     <link rel="stylesheet" href="assets/css/commander.css">
 </head>
 <body>
@@ -31,10 +29,10 @@
     <!-- ── Sidebar ──────────────────────────────────────────── -->
     <aside class="wizard-sidebar">
         <a href="index.html" class="sidebar-logo">
-            <img src="assets/images/logo.png" alt="Code4U">
+            <img src="assets/images/logo.webp" alt="Code4U">
         </a>
 
-        <p class="sidebar-title">Votre commande</p>
+        <p class="sidebar-title">Votre estimation</p>
 
         <ul class="steps-list" id="stepsList">
 
@@ -83,7 +81,7 @@
                 <div class="step-num" id="step5Num">5</div>
                 <div class="step-info">
                     <div class="step-name">Confirmation</div>
-                    <div class="step-sub">Commande validée</div>
+                    <div class="step-sub">Demande envoyée</div>
                 </div>
             </li>
 
@@ -294,7 +292,7 @@
                     </div>
 
                     <p class="quote-note">
-                        Estimation indicative — le devis officiel est recalculé selon votre besoin exact, puis envoyé après validation de votre commande.
+                        Estimation indicative — le devis officiel est recalculé selon votre besoin exact, puis envoyé gratuitement et sans engagement.
                     </p>
                 </div>
 
@@ -350,7 +348,7 @@
 
                 <!-- Email -->
                 <div class="form-group">
-                    <label class="form-label" for="client-email">Email professionnel *</label>
+                    <label class="form-label" for="client-email">E-mail *</label>
                     <input
                         type="email"
                         class="wizard-input"
@@ -363,7 +361,7 @@
 
                 <!-- Téléphone -->
                 <div class="form-group">
-                    <label class="form-label" for="client-phone">Téléphone *</label>
+                    <label class="form-label" for="client-phone">Téléphone <span style="color:#4a5568;font-size:0.8rem;">(facultatif, pour être rappelé)</span></label>
                     <input
                         type="tel"
                         class="wizard-input"
@@ -371,7 +369,6 @@
                         placeholder="+33 6 00 00 00 00"
                         autocomplete="tel"
                     >
-                    <span class="error-msg" id="err-phone">Veuillez saisir votre numéro de téléphone.</span>
                 </div>
 
                 <!-- Entreprise -->
@@ -430,9 +427,11 @@
                     <i class="fa-solid fa-arrow-left"></i> Retour
                 </button>
                 <button class="btn btn-primary btn-lg" id="submitBtn">
-                    Envoyer ma commande 🚀
+                    Recevoir mon devis gratuit
                 </button>
             </div>
+        <p class="submit-note">Gratuit et sans engagement. Rien n'est à payer maintenant.</p>
+        <p class="error-msg submit-error" id="submitError" role="alert"></p>
         </div>
 
         <!-- ══════════════════════════════════════════════════════
@@ -445,7 +444,7 @@
                     <i class="fa-solid fa-check"></i>
                 </div>
 
-                <h2>Commande envoyée ! 🎉</h2>
+                <h2>Demande envoyée</h2>
                 <p class="conf-subtitle">Merci pour votre confiance, <span id="confFirstname">cher client</span> !</p>
 
                 <div class="order-ref" id="orderRef">CODE4U-2026-0000</div>
@@ -478,7 +477,7 @@
 
                     <div class="next-step-item">
                         <div class="nsi-icon"><i class="fa-solid fa-check"></i></div>
-                        <div class="nsi-text">Votre commande est enregistrée dans notre système</div>
+                        <div class="nsi-text">Votre demande est bien enregistrée</div>
                     </div>
 
                     <div class="next-step-item">

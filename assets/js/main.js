@@ -974,3 +974,19 @@ document.addEventListener('DOMContentLoaded', function() {
     buildDots();
     updateState();
 });
+
+/* Barre d'action mobile : visible après le haut de page, masquée devant le formulaire */
+document.addEventListener('templateLoaded', function (e) {
+    if (!e.detail || e.detail.placeholder !== 'footer-placeholder') return;
+    var bar = document.getElementById('mobileCtaBar');
+    if (!bar) return;
+    var contact = document.getElementById('contact');
+
+    function update() {
+        var rect = contact ? contact.getBoundingClientRect() : null;
+        var onContact = rect && rect.top < window.innerHeight * 0.8 && rect.bottom > 0;
+        document.body.classList.toggle('has-cta-bar', window.scrollY > 500 && !onContact);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+});

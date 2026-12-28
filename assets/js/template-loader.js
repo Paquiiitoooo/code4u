@@ -15,6 +15,7 @@
                     if (placeholderId === 'footer-placeholder' && document.body.classList.contains('client-space-page')) {
                         placeholder.querySelector('#chatbotToggle')?.remove();
                         placeholder.querySelector('#chatbotWindow')?.remove();
+                        placeholder.querySelector('#mobileCtaBar')?.remove();
                     }
                     const event = new CustomEvent('templateLoaded', {
                         detail: { template: templatePath, placeholder: placeholderId }
