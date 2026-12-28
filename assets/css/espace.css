@@ -1,0 +1,52 @@
+/* Espace client et suivi de ticket : ces pages gardent style.css et platform.css,
+   ce fichier leur donne les couleurs, les polices et les formes de site.css. */
+:root {
+    --font-body: var(--font); --font-display: var(--font);
+    --primary-color: #1261e8; --primary-hover: #0c4fc4; --primary-light: #4d5a72; --secondary-color: #1261e8;
+    --accent-color: #1261e8; --success-color: #17683f;
+    --text-primary: var(--ink); --text-secondary: var(--ink-2); --c-text-muted: var(--ink-2);
+    --bg-primary: var(--field); --bg-secondary: var(--paper-2); --bg-tertiary: var(--paper-2); --border-color: var(--rule);
+    --gradient-primary: #1261e8; --gradient-secondary: #1261e8;
+    --radius-sm: 10px; --radius-md: 14px; --radius-lg: 22px;
+}
+[data-theme="dark"] {
+    --primary-color: #8fb8ff; --primary-hover: #b3cfff; --primary-light: #b7c4dc; --secondary-color: #8fb8ff;
+    --accent-color: #8fb8ff; --success-color: #7fd6a4;
+    --text-primary: var(--ink); --text-secondary: var(--ink-2);
+    --bg-primary: #101f3d; --bg-secondary: #16305f; --bg-tertiary: #16305f; --border-color: #263a5e;
+}
+body, [data-theme="dark"] .client-space-page { background: var(--paper); }
+.section-tag { display: none; }
+
+.client-login { padding-block: clamp(2.5rem, 6vw, 5.5rem); background: radial-gradient(56rem 40rem at 12% 100%, #123f95, transparent 70%) var(--night); color: var(--white); min-height: 0; }
+.client-login::before, .client-login::after { content: none; }
+.client-login__copy h1 { font: 600 clamp(2.35rem, 4.3vw, 4rem)/1.05 var(--font); letter-spacing: -.038em; color: var(--white); }
+.client-login__copy p { margin-top: 1.4rem; color: var(--on-night); }
+.client-login__features { gap: 0 2rem; border-top: 1px solid #2a3f6b; }
+.client-login__features span, [data-theme="dark"] .client-login__features span { padding: .9rem 0; border: 0; border-bottom: 1px solid #2a3f6b; border-radius: 0; background: none; color: var(--white); font-weight: 500; }
+.client-login__features i { display: none; }
+.client-login__panel { background: var(--field); color: var(--ink); }
+.client-login__panel, .client-panel, .client-sidebar, .client-topbar, .client-metric { border-radius: var(--r); box-shadow: none; }
+.client-panel__head h2 { font: 600 1.625rem/1.2 var(--font); letter-spacing: -.02em; }
+.client-kicker { display: none; }
+.client-form label { font-size: 1rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.client-form input, .client-form select, .client-form textarea { min-height: 52px; border: 1.5px solid #8b97ac; border-radius: var(--r-s); background: var(--field); color: var(--ink); font-size: 1rem; }
+
+.client-app { padding-top: 1.5rem; background: var(--paper); }
+.client-sidebar { top: 104px; }
+.client-tab { font-size: 1rem; font-weight: 500; border-radius: var(--r-s); }
+.client-tab:hover { background: var(--paper-2); color: var(--ink); }
+.client-tab.is-active { background: var(--blue); color: var(--white); }
+.client-panel--accent { background: var(--field); }
+.client-table th { font-size: 1rem; text-transform: none; letter-spacing: 0; }
+
+.member-section :is(.btn-primary, .btn-submit), .client-space-page .btn-primary { background: var(--blue); color: var(--white); border-radius: 999px; }
+.member-header h1 { font: 600 clamp(2.35rem, 4.3vw, 4rem)/1.05 var(--font); letter-spacing: -.038em; }
+.member-card { box-shadow: none; }
+.member-card:hover { transform: none; box-shadow: none; }
+.member-header h1 i { display: none; }
+.member-section { padding: clamp(2.5rem, 6vw, 5rem) 1.25rem !important; min-height: 0; }
+.chatbot-toggle { width: auto; height: auto; border-radius: var(--r-s); font-size: 1rem; box-shadow: none; white-space: nowrap; }
+.chatbot-toggle::before, .chatbot-toggle::after { content: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+[data-theme="dark"] body .btn:is(.btn-primary, .btn-submit, [data-cta="header_devis"]), [data-theme="dark"] .member-section .btn-submit { background: var(--blue) !important; color: #fff !important; }

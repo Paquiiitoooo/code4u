@@ -3,20 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estimer mon projet — Code4U | Metz</title>
-    <meta name="description" content="Estimez votre site web ou logiciel en 2 minutes. Devis gratuit, réponse sous 24h. Code4U, développeur web à Metz.">
+    <title>Estimer mon projet en 2 minutes | Code4U</title>
+    <meta name="description" content="Estimez votre automatisation, votre application ou votre site en 2 minutes. Devis gratuit, réponse sous 24 h, partout en France.">
     <meta name="robots" content="noindex, follow">
     <link rel="icon" type="image/png" href="assets/images/favicon-48.png" sizes="48x48">
-    <meta name="theme-color" content="#14131a">
-    <link rel="stylesheet" href="assets/css/fonts.css">
-    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
-    <link rel="stylesheet" href="assets/css/commander.css">
+    <meta name="theme-color" content="#071226">
+    <link rel="stylesheet" href="assets/css/socle.css?v=3b070ed5">
+    <link rel="stylesheet" href="assets/css/commander.css?v=835ee2da">
 </head>
 <body>
 
 <!-- ── Mobile progress bar ─────────────────────────────────── -->
 <div class="mobile-progress" id="mobileProgress">
-    <a href="index.html" style="color:#4a5568;font-size:0.9rem"><i class="fa-solid fa-arrow-left"></i></a>
+    <a href="/" style="color:#4d5a72;font-size:1rem">Accueil</a>
     <div class="mobile-progress-bar">
         <div class="mobile-progress-fill" id="mobileProgressFill" style="width:20%"></div>
     </div>
@@ -28,11 +27,11 @@
 
     <!-- ── Sidebar ──────────────────────────────────────────── -->
     <aside class="wizard-sidebar">
-        <a href="index.html" class="sidebar-logo">
-            <img src="assets/images/logo.webp" alt="Code4U">
+        <a href="/" class="sidebar-logo">
+            <img src="assets/images/logo-ardoise.webp" width="640" height="109" alt="Code4U, accueil">
         </a>
 
-        <p class="sidebar-title">Votre estimation</p>
+        <h1 class="sidebar-title">Votre estimation</h1>
 
         <ul class="steps-list" id="stepsList">
 
@@ -102,53 +101,48 @@
         ══════════════════════════════════════════════════════ -->
         <div class="wizard-step active" id="step-1">
             <div class="step-header">
-                <h2>Quel type de projet ?</h2>
-                <p>Sélectionnez la catégorie qui correspond à votre besoin</p>
+                <h2>Que voulez-vous faire&nbsp;?</h2>
+                <p>Choisissez le plus proche, on affinera ensemble.</p>
             </div>
 
             <div class="service-cards-grid">
 
                 <!-- Site Vitrine -->
                 <button class="service-card-select" data-service="vitrine">
-                    <div class="scs-icon"><i class="fa-solid fa-globe"></i></div>
-                    <h3>Site Vitrine</h3>
-                    <p class="scs-desc">Présence en ligne professionnelle</p>
+                    <h3>Site vitrine</h3>
+                    <p class="scs-desc">Vos horaires, vos prix, vos photos</p>
                     <p class="scs-price">À partir de <strong>599 €</strong></p>
                     <div class="scs-check"><i class="fa-solid fa-check"></i></div>
                 </button>
 
                 <!-- E-commerce -->
                 <button class="service-card-select" data-service="ecommerce">
-                    <div class="scs-icon"><i class="fa-solid fa-shopping-bag"></i></div>
-                    <h3>E-commerce</h3>
-                    <p class="scs-desc">Boutique en ligne complète</p>
+                    <h3>Boutique en ligne</h3>
+                    <p class="scs-desc">Vos clients commandent et paient en ligne</p>
                     <p class="scs-price">À partir de <strong>1 490 €</strong></p>
                     <div class="scs-check"><i class="fa-solid fa-check"></i></div>
                 </button>
 
                 <!-- Application Web -->
                 <button class="service-card-select" data-service="webapp">
-                    <div class="scs-icon"><i class="fa-solid fa-code"></i></div>
-                    <h3>Application Web</h3>
-                    <p class="scs-desc">App avec base de données</p>
+                    <h3>Application web</h3>
+                    <p class="scs-desc">Espace client, suivi, outil interne</p>
                     <p class="scs-price">À partir de <strong>1 199 €</strong></p>
                     <div class="scs-check"><i class="fa-solid fa-check"></i></div>
                 </button>
 
-                <!-- Application Mobile Native -->
+                <!-- Application mobile -->
                 <button class="service-card-select" data-service="mobile_native">
-                    <div class="scs-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-                    <h3>Application Mobile Native</h3>
-                    <p class="scs-desc">App iOS/Android connectée</p>
+                    <h3>Application mobile</h3>
+                    <p class="scs-desc">Sur iPhone ou sur Android</p>
                     <p class="scs-price">À partir de <strong>1 990 €</strong></p>
                     <div class="scs-check"><i class="fa-solid fa-check"></i></div>
                 </button>
 
                 <!-- Logiciel / Automatisation -->
                 <button class="service-card-select" data-service="logiciel">
-                    <div class="scs-icon"><i class="fa-solid fa-robot"></i></div>
-                    <h3>Logiciel / Automatisation</h3>
-                    <p class="scs-desc">Script Python, app desktop</p>
+                    <h3>Automatisation, logiciel</h3>
+                    <p class="scs-desc">Un programme fait la tâche à votre place</p>
                     <p class="scs-price">À partir de <strong>499 €</strong></p>
                     <div class="scs-check"><i class="fa-solid fa-check"></i></div>
                 </button>
@@ -159,7 +153,7 @@
             <div class="wizard-nav">
                 <span></span><!-- spacer for flex justify-between -->
                 <button class="btn btn-primary btn-next" id="next-1" disabled>
-                    Continuer <i class="fa-solid fa-arrow-right"></i>
+                    Continuer
                 </button>
             </div>
         </div>
@@ -169,8 +163,8 @@
         ══════════════════════════════════════════════════════ -->
         <div class="wizard-step" id="step-2">
             <div class="step-header">
-                <h2>Configurez votre projet</h2>
-                <p>Sélectionnez les options dont vous avez besoin</p>
+                <h2>De quoi avez-vous besoin&nbsp;?</h2>
+                <p>Le prix se met à jour à chaque option.</p>
             </div>
 
             <!-- Options dynamiques injectées par JS -->
@@ -181,7 +175,7 @@
             <!-- Description -->
             <div style="margin-top:2rem;">
                 <label class="form-label" for="project-description">
-                    Décrivez votre projet <span style="color:#4a5568;font-size:0.8rem;">(facultatif mais recommandé)</span>
+                    Décrivez votre projet <span style="color:#4d5a72;font-size:0.8rem;">(facultatif mais recommandé)</span>
                 </label>
                 <textarea
                     class="wizard-textarea"
@@ -198,21 +192,18 @@
                 <div class="deadline-options">
 
                     <button class="deadline-card selected" data-deadline="standard">
-                        <div class="dc-icon">🗓️</div>
                         <div class="dc-name">Standard</div>
                         <div class="dc-sub">Délai recommandé</div>
                         <div class="dc-extra">inclus</div>
                     </button>
 
                     <button class="deadline-card" data-deadline="accelerated">
-                        <div class="dc-icon">⚡</div>
                         <div class="dc-name">Accéléré</div>
                         <div class="dc-sub">2× plus rapide</div>
                         <div class="dc-extra">+30%</div>
                     </button>
 
                     <button class="deadline-card" data-deadline="urgent">
-                        <div class="dc-icon">🚨</div>
                         <div class="dc-name">Urgent</div>
                         <div class="dc-sub">Délai minimal</div>
                         <div class="dc-extra">+50%</div>
@@ -224,10 +215,10 @@
             <!-- Navigation -->
             <div class="wizard-nav">
                 <button class="btn btn-outline btn-prev">
-                    <i class="fa-solid fa-arrow-left"></i> Retour
+                   Retour
                 </button>
                 <button class="btn btn-primary btn-next" id="next-2">
-                    Voir mon devis <i class="fa-solid fa-arrow-right"></i>
+                    Voir mon devis
                 </button>
             </div>
         </div>
@@ -237,8 +228,8 @@
         ══════════════════════════════════════════════════════ -->
         <div class="wizard-step" id="step-3">
             <div class="step-header">
-                <h2>Votre devis estimatif</h2>
-                <p>Récapitulatif de votre projet</p>
+                <h2>Voici votre estimation</h2>
+                <p>Le devis officiel est calculé selon votre besoin exact.</p>
             </div>
 
             <div class="recap-inner">
@@ -258,7 +249,7 @@
                     <ul class="line-items" id="lineItems"></ul>
 
                     <div class="recap-deadline" id="recapDeadline">
-                        <span style="color:#5c5a66;">Délai de livraison</span>
+                        <span style="color:#4d5a72;">Délai de livraison</span>
                         <span id="recapDeadlineLabel" style="font-weight:600;">Standard</span>
                     </div>
                 </div>
@@ -292,7 +283,7 @@
                     </div>
 
                     <p class="quote-note">
-                        Estimation indicative — le devis officiel est recalculé selon votre besoin exact, puis envoyé gratuitement et sans engagement.
+                        Estimation indicative. Le devis officiel est recalculé selon votre besoin exact, puis envoyé gratuitement et sans engagement.
                     </p>
                 </div>
 
@@ -301,10 +292,10 @@
             <!-- Navigation -->
             <div class="wizard-nav">
                 <button class="btn btn-outline btn-prev">
-                    <i class="fa-solid fa-arrow-left"></i> Retour
+                   Retour
                 </button>
                 <button class="btn btn-primary btn-next" id="next-3">
-                    Continuer <i class="fa-solid fa-arrow-right"></i>
+                    Continuer
                 </button>
             </div>
         </div>
@@ -314,8 +305,8 @@
         ══════════════════════════════════════════════════════ -->
         <div class="wizard-step" id="step-4">
             <div class="step-header">
-                <h2>Vos informations</h2>
-                <p>Pour vous envoyer votre devis officiel</p>
+                <h2>Où vous envoyer le devis&nbsp;?</h2>
+                <p>Gratuit, et sans engagement.</p>
             </div>
 
             <div class="client-form" id="clientForm">
@@ -361,7 +352,7 @@
 
                 <!-- Téléphone -->
                 <div class="form-group">
-                    <label class="form-label" for="client-phone">Téléphone <span style="color:#4a5568;font-size:0.8rem;">(facultatif, pour être rappelé)</span></label>
+                    <label class="form-label" for="client-phone">Téléphone <span style="color:#4d5a72;font-size:0.8rem;">(facultatif, pour être rappelé)</span></label>
                     <input
                         type="tel"
                         class="wizard-input"
@@ -373,7 +364,7 @@
 
                 <!-- Entreprise -->
                 <div class="form-group full-width">
-                    <label class="form-label" for="client-company">Entreprise <span style="color:#4a5568;font-size:0.8rem;">(facultatif)</span></label>
+                    <label class="form-label" for="client-company">Entreprise <span style="color:#4d5a72;font-size:0.8rem;">(facultatif)</span></label>
                     <input
                         type="text"
                         class="wizard-input"
@@ -385,7 +376,7 @@
 
                 <!-- Site web actuel -->
                 <div class="form-group">
-                    <label class="form-label" for="client-website">Site web actuel <span style="color:#4a5568;font-size:0.8rem;">(facultatif)</span></label>
+                    <label class="form-label" for="client-website">Site web actuel <span style="color:#4d5a72;font-size:0.8rem;">(facultatif)</span></label>
                     <input
                         type="url"
                         class="wizard-input"
@@ -414,7 +405,7 @@
                     <div class="gdpr-checkbox" id="gdprCheckbox"></div>
                     <span class="gdpr-text">
                         J'accepte de recevoir mon devis et les communications de Code4U relatives à ma demande.
-                        Voir notre <a href="politique-confidentialite.html" target="_blank" onclick="event.stopPropagation()">politique de confidentialité</a>.
+                        Voir notre <a href="/politique-confidentialite" target="_blank" onclick="event.stopPropagation()">politique de confidentialité</a>.
                     </span>
                 </button>
                 <span class="error-msg full-width" id="err-gdpr">Vous devez accepter les conditions pour continuer.</span>
@@ -424,7 +415,7 @@
             <!-- Navigation -->
             <div class="wizard-nav">
                 <button class="btn btn-outline btn-prev">
-                    <i class="fa-solid fa-arrow-left"></i> Retour
+                   Retour
                 </button>
                 <button class="btn btn-primary btn-lg" id="submitBtn">
                     Recevoir mon devis gratuit
@@ -502,7 +493,7 @@
                 </div>
 
                 <div class="conf-actions">
-                    <a href="index.html" class="btn btn-outline">
+                    <a href="/" class="btn btn-outline">
                         <i class="fa-solid fa-house"></i> Retour à l'accueil
                     </a>
                     <a href="index.html#contact" class="btn btn-primary">
@@ -517,11 +508,11 @@
 </div><!-- /.wizard-wrapper -->
 
 <!-- ── Floating quote widget ──────────────────────────────── -->
-<div class="floating-quote" id="floatingQuote">
+<div role="region" aria-label="Estimation en cours" class="floating-quote" id="floatingQuote">
     <div class="fq-label">Total estimé</div>
     <div class="fq-price" id="floatingPrice">0 €</div>
 </div>
 
-<script src="assets/js/order-wizard.js"></script>
+<script src="assets/js/order-wizard.js?v=bfe1246a"></script>
 </body>
 </html>

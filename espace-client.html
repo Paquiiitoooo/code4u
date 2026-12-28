@@ -7,11 +7,13 @@
     <meta name="description" content="Espace client Code4U : suivez vos abonnements support, devis, factures, paiements, tickets et projets.">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <link rel="icon" type="image/png" href="assets/images/favicon-48.png" sizes="48x48">
-    <meta name="theme-color" content="#14131a">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/platform.css">
-    <link rel="stylesheet" href="assets/css/fonts.css">
-    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <meta name="theme-color" content="#071226">
+    <link rel="stylesheet" href="assets/css/style.css?v=4151a90d">
+    <link rel="stylesheet" href="assets/css/platform.css?v=f584b8ed">
+    <link rel="stylesheet" href="assets/css/fonts.css?v=0ad82fac">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css?v=d712b52e">
+    <link rel="stylesheet" href="assets/css/site.css?v=c1f9bf29">
+    <link rel="stylesheet" href="assets/css/espace.css?v=10c289c3">
 </head>
 <body class="client-space-page">
     <div id="header-placeholder"></div>
@@ -21,7 +23,7 @@
             <div class="container client-login__grid">
                 <div class="client-login__copy">
                     <span class="section-tag">Espace client</span>
-                    <h1>Un cockpit clair pour piloter votre site, vos factures et votre support.</h1>
+                    <h1>Vos devis, vos factures et vos demandes</h1>
                     <p>
                         Retrouvez les devis à signer, les factures, les paiements, les abonnements de support,
                         les tickets, les livrables et l'avancement projet dans un seul portail.
@@ -559,10 +561,10 @@
 
     <div id="footer-placeholder"></div>
 
-    <script src="assets/js/template-loader.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/template-loader.js?v=ac674181"></script>
+    <script src="assets/js/main.js?v=a7eaa9f5" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="assets/js/client-invoice-pdf.js"></script>
+    <script src="assets/js/client-invoice-pdf.js?v=f0770f25"></script>
     <script>
         (function () {
             var API = 'admin/api/client-portal.php';
@@ -656,7 +658,7 @@
                 var modal = document.getElementById('client-modal');
                 if (!modal) return Promise.resolve(null);
                 if (modal.open) closeModal(null);
-                document.getElementById('modalIcon').textContent = opts.icon || '';
+                document.getElementById('modalIcon').className = opts.icon ? 'client-modal__icon fas ' + opts.icon : 'client-modal__icon';
                 document.getElementById('modalTitle').textContent = opts.title || '';
                 document.getElementById('modalBody').innerHTML = opts.body || '';
                 var formEl = document.getElementById('modalForm');
@@ -768,15 +770,15 @@
             }
 
             function openConfirm(title, body, opts) {
-                return _setupModal(Object.assign({ icon: '⚠️', title: title, body: body, confirmLabel: 'Confirmer' }, opts || {}));
+                return _setupModal(Object.assign({ icon: 'fa-triangle-exclamation', title: title, body: body, confirmLabel: 'Confirmer' }, opts || {}));
             }
 
             function openInfo(title, body, opts) {
-                return _setupModal(Object.assign({ icon: 'ℹ️', title: title, body: body, cancelLabel: false, confirmLabel: 'Fermer' }, opts || {}));
+                return _setupModal(Object.assign({ icon: 'fa-circle-info', title: title, body: body, cancelLabel: false, confirmLabel: 'Fermer' }, opts || {}));
             }
 
             function openForm(title, body, fields, opts) {
-                return _setupModal(Object.assign({ icon: '📝', title: title, body: body, fields: fields, confirmLabel: 'Envoyer' }, opts || {}));
+                return _setupModal(Object.assign({ icon: 'fa-pen', title: title, body: body, fields: fields, confirmLabel: 'Envoyer' }, opts || {}));
             }
 
             async function refresh(message, type) {
@@ -1565,7 +1567,7 @@
                     var confirmed = await openConfirm(
                         'Confirmer votre abonnement',
                         '<strong>' + hours + ' h / mois</strong><br>' + esc(p.commitmentLabel) + '<br><br>Tarif : <strong>' + p.rate.toFixed(2).replace('.', ',') + ' € TTC/h</strong><br>Soit <strong>' + p.monthly + ' € TTC / mois</strong><br><br>Vous serez redirigé vers Stripe pour le paiement mensuel sécurisé.',
-                        { icon: '🔒', confirmLabel: 'Continuer vers le paiement' }
+                        { icon: 'fa-lock', confirmLabel: 'Continuer vers le paiement' }
                     );
                     if (!confirmed) return;
                     var configMsg = document.getElementById('subConfigMsg');
@@ -1643,7 +1645,7 @@
                             { name: 'subject', label: 'Objet de la demande', type: 'text', placeholder: 'Ex : nouvelle page de vente, intégration CRM…', required: true },
                             { name: 'description', label: 'Description (optionnel)', tag: 'textarea', rows: 3, placeholder: 'Contexte, contraintes, délai souhaité…' }
                         ],
-                        { icon: '📋', confirmLabel: 'Envoyer la demande' }
+                        { icon: 'fa-clipboard-list', confirmLabel: 'Envoyer la demande' }
                     );
                     if (!formValues || !formValues.subject) return;
                     await api('request-quote', { subject: formValues.subject, description: formValues.description || formValues.subject });
@@ -1671,7 +1673,7 @@
                                 ] },
                                 { name: 'reason', label: 'Motif si non', tag: 'textarea', rows: 3, placeholder: 'Expliquez ce qui reste à corriger...' }
                             ],
-                            { icon: '🎫', confirmLabel: 'Envoyer ma validation', cancelLabel: 'Fermer' }
+                            { icon: 'fa-ticket', confirmLabel: 'Envoyer ma validation', cancelLabel: 'Fermer' }
                         );
                         if (resolvedChoice) {
                             await api('resolve-ticket-feedback', {
@@ -1687,7 +1689,7 @@
                         await openInfo(
                             'Ticket #' + ticket.number,
                             '<strong>' + esc(ticket.subject) + '</strong>' + renderTicketThread(thread) + '<p class="ticket-thread__empty">Ce ticket est clôturé. Aucune nouvelle réponse ne peut être ajoutée.</p>',
-                            { icon: '🎫' }
+                            { icon: 'fa-ticket' }
                         );
                         return;
                     }
@@ -1697,7 +1699,7 @@
                         [
                             { name: 'message', label: 'Répondre', tag: 'textarea', rows: 4, placeholder: 'Votre message…' }
                         ],
-                        { icon: '🎫', confirmLabel: 'Envoyer la réponse', cancelLabel: 'Fermer' }
+                        { icon: 'fa-ticket', confirmLabel: 'Envoyer la réponse', cancelLabel: 'Fermer' }
                     );
                     if (reply && reply.message && reply.message.trim()) {
                         await api('reply-ticket', { ticket_id: ticket.id, message: reply.message.trim() });
@@ -1733,7 +1735,7 @@
                 /* ── Retirer moyen de paiement ──────────────────────── */
                 if (action === 'set-default-payment-method' || action === 'disable-payment-method') {
                     if (action === 'disable-payment-method') {
-                        var confirmed3 = await openConfirm('Retirer ce moyen de paiement', 'Cette carte ne sera plus utilisable pour vos paiements.', { icon: '💳', danger: true });
+                        var confirmed3 = await openConfirm('Retirer ce moyen de paiement', 'Cette carte ne sera plus utilisable pour vos paiements.', { icon: 'fa-credit-card', danger: true });
                         if (!confirmed3) return;
                     }
                     await api(action, { payment_method_id: id });
@@ -1830,7 +1832,7 @@
                         [
                             { name: 'email', label: 'Adresse e-mail', type: 'email', value: currentEmail, placeholder: 'client@exemple.fr', required: true }
                         ],
-                        { icon: '🔐', confirmLabel: 'Recevoir un accès temporaire' }
+                        { icon: 'fa-key', confirmLabel: 'Recevoir un accès temporaire' }
                     );
                     if (!values || !values.email) return;
                     try {

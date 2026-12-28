@@ -1,18 +1,22 @@
 {
-  "name": "Code4U - Solutions Développement Web & Logiciel",
+  "name": "Code4U, digitalisation des entreprises",
   "short_name": "Code4U",
-  "description": "Solutions applications métier, développement web et logiciel sur mesure",
+  "description": "Automatisation, données, applications et sites web sur mesure",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#6366f1",
+  "theme_color": "#071226",
   "orientation": "portrait-primary",
   "icons": [
     {
       "src": "assets/images/favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/images/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ],
   "categories": ["business", "productivity", "developer"],

@@ -17,6 +17,18 @@
     RewriteCond %{REQUEST_URI} !^/\.well-known/
     RewriteRule ^(.*)$ https://code4u.fr/$1 [R=301,L]
 
+    # Une seule adresse par page : /web.html renvoie vers /web (évite les doublons sur Google)
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+    RewriteRule ^index\.html$ / [R=301,L]
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/[^/\s?]+\.html[\s?]
+    RewriteRule ^(digitalisation|logiciel|donnees|application-web|application-mobile|connexion-erp|web|boutique-en-ligne|realisations|tarifs|a-propos|contact|mentions-legales|politique-confidentialite|cgv)\.html$ /$1 [R=301,L]
+
+    # Même chose avec une barre finale : /web/ renvoie vers /web
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteRule ^(digitalisation|logiciel|donnees|application-web|application-mobile|connexion-erp|web|boutique-en-ligne|realisations|tarifs|a-propos|contact|mentions-legales|politique-confidentialite|cgv)/$ /$1 [R=301,L]
+
     # Redirection HTTPS (si SSL activé)
     # RewriteCond %{HTTPS} off
     # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
@@ -94,6 +106,9 @@ Options -Indexes
 # ========================================
 # Cache des fichiers statiques
 # ========================================
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+</IfModule>
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType image/jpg "access plus 1 year"
@@ -102,8 +117,12 @@ Options -Indexes
     ExpiresByType image/png "access plus 1 year"
     ExpiresByType image/svg+xml "access plus 1 year"
     ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 month"
+    ExpiresByType image/vnd.microsoft.icon "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
     ExpiresByType text/css "access plus 1 month"
     ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
     ExpiresByType application/pdf "access plus 1 month"
     ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
@@ -111,5 +130,5 @@ Options -Indexes
 # ========================================
 # Pages d'erreur personnalisées (optionnel)
 # ========================================
-# ErrorDocument 404 /code4u/404.html
+ErrorDocument 404 /404.html
 # ErrorDocument 500 /code4u/500.html
