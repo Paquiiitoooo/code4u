@@ -539,6 +539,10 @@ select {
 .work-card__media--visioframe img { max-width: 88%; max-height: 62%; }
 .work-card__media--petconnect { background: #f7fbf8; }
 .work-card__media--petconnect img { max-width: 90%; max-height: 64%; }
+/* La ligne ne depasse pas le cadre : sinon le bas des logos hauts est coupe */
+.work-card__media { grid-template-rows: minmax(0, 1fr); }
+.work-card__media--cover { padding: 0; }
+.work-card__media--cover img { max-width: none; max-height: none; object-fit: cover; filter: none; }
 .work-card__media--placeholder { color: var(--text-secondary); font-size: 0.85rem; padding: 1rem; text-align: center; }
 .work-card__body { padding: 1.3rem 1.4rem 1.5rem; }
 .work-card__tag { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-color); }
