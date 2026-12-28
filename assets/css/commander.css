@@ -1090,12 +1090,25 @@ h1.sidebar-title { margin: 0 0 1.75rem; color: #fff; font: 600 1.75rem/1.15 'Sch
 .mobile-progress-bar { height: 8px; background: #d9e0eb; }
 .mobile-progress-fill { background: #1261e8; transition: none; }
 
+/* Téléphone : des blocs droits, d'un bord à l'autre, serrés pour tout voir d'un coup */
 @media (max-width: 600px) {
-  .service-card-select { display: block; min-height: 0; padding: 1.1rem 1.25rem; border-radius: 16px; }
-  .service-card-select h3 { font-size: 1.25rem; }
-  .service-card-select .scs-check { top: 1.1rem; right: 1.1rem; width: 26px; height: 26px; }
+  .wizard-content { padding: 1.5rem 1.25rem 8rem; }
+  .step-header { margin-bottom: 1.25rem; }
+  .step-header h2, .confirmation-wrap h2 { font-size: 2.25rem; line-height: 1.02; }
+  .step-header p { margin-top: .4rem; font-size: 1.0625rem; }
+  .service-cards-grid { gap: 2px; margin-inline: -1.25rem; }
+  .service-card-select { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; min-height: 0; padding: .95rem 1.25rem; border: 0; border-radius: 0; }
+  .service-card-select h3 { padding: 0; margin: 0; font-size: 1.25rem; letter-spacing: -.02em; }
+  .service-card-select p { grid-column: 1 / -1; margin: .1rem 0 0; }
+  .service-card-select .scs-price { grid-area: 1 / 2; margin: 0; text-align: right; }
+  .service-card-select .scs-price strong { font-size: 1.125rem; }
+  .service-card-select .scs-price { font-size: .9375rem; }
+  .service-card-select .scs-check { display: none; }
+  .service-card-select.selected { background: #1261e8; }
+  .service-card-select.selected :is(h3, p, .scs-price, .scs-price strong) { color: #fff; }
+  .option-card, .deadline-card, .recap-deadline, .gdpr-wrap, .wizard-input, .wizard-textarea, .floating-quote, .order-ref, .btn { border-radius: 0; }
   .wizard-nav { flex-wrap: wrap-reverse; gap: .75rem; }
   .wizard-nav .btn { flex: 1 1 100%; }
-  .recap-list, .quote-card, .conf-summary, .next-steps { padding: 1.35rem; border-radius: 16px; }
+  .recap-list, .quote-card, .conf-summary, .next-steps { margin-inline: -1.25rem; padding: 1.5rem 1.25rem; border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
