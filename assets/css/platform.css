@@ -2853,3 +2853,61 @@ select {
     transform: translateY(-2px);
     box-shadow: 0 20px 46px -20px rgba(54, 211, 153, 0.78);
 }
+
+/* ---- Conversion : note du hero, formulaire, barre d'action mobile -------- */
+.hero-x__note { margin: 1rem 0 0; font-size: .9rem; color: var(--text-secondary); }
+
+.contact-form-col .form-group label { display: block; margin-bottom: .4rem; font-size: .92rem; font-weight: 600; color: var(--text-primary); }
+.contact-form-col .form-optional { font-weight: 400; color: var(--text-secondary); }
+.form-privacy { margin: .85rem 0 0; font-size: .82rem; line-height: 1.5; color: var(--text-secondary); }
+.form-privacy a { color: var(--accent-color); }
+
+.service-estimate { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem; min-height: 44px; font-weight: 600; color: var(--accent-color); text-decoration: none; }
+.service-estimate:hover { text-decoration: underline; }
+
+.mobile-cta-bar { display: none; }
+
+@media (max-width: 768px) {
+    .mobile-cta-bar {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: .6rem;
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 990;
+        padding: .6rem .9rem calc(.6rem + env(safe-area-inset-bottom));
+        background: var(--bg-primary);
+        border-top: 1px solid var(--border-color);
+        transform: translateY(100%);
+        visibility: hidden;
+        transition: transform .25s ease, visibility .25s;
+    }
+    .has-cta-bar .mobile-cta-bar { transform: none; visibility: visible; }
+    .mobile-cta-bar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        min-height: 48px;
+        padding: 0 1.1rem;
+        border-radius: var(--radius-md);
+        font-weight: 600;
+        text-decoration: none;
+    }
+    .mobile-cta-bar__call { border: 1px solid var(--border-color); color: var(--text-primary); }
+    .mobile-cta-bar__quote { background: #1b6fe8; color: #fff; }
+    .has-cta-bar .chatbot-toggle { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+    /* Bandeau cookies compact : les boutons du hero restent visibles */
+    .cookie-banner { padding: .9rem 1rem calc(.9rem + env(safe-area-inset-bottom)); }
+    .cookie-banner .cookie-icon { display: none; }
+    .cookie-banner .cookie-content { flex-direction: column; align-items: stretch; gap: .7rem; text-align: left; }
+    .cookie-banner .cookie-text { flex: none; min-width: 0; }
+    .cookie-banner .cookie-text h3 { display: none; }
+    .cookie-banner .cookie-text p { margin: 0; font-size: .82rem; line-height: 1.45; }
+    .cookie-banner .cookie-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; width: 100%; }
+    .cookie-banner .cookie-btn { width: 100%; min-height: 44px; padding: .4rem; justify-content: center; font-size: .82rem; }
+}
+
+/* Les ancres ne passent plus sous le menu fixe */
+section[id] { scroll-margin-top: 72px; }

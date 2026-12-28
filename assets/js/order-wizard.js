@@ -453,12 +453,10 @@
             const firstname = (document.getElementById('client-firstname') || {}).value || '';
             const lastname  = (document.getElementById('client-lastname')  || {}).value || '';
             const email     = (document.getElementById('client-email')     || {}).value || '';
-            const phone     = (document.getElementById('client-phone')     || {}).value || '';
 
             checkField('client-firstname', 'err-firstname', firstname.trim().length > 0);
             checkField('client-lastname',  'err-lastname',  lastname.trim().length  > 0);
             checkField('client-email',     'err-email',     emailRegex.test(email.trim()));
-            checkField('client-phone',     'err-phone',     phone.trim().length > 5);
 
             // GDPR
             const gdprErr = document.getElementById('err-gdpr');
@@ -520,9 +518,21 @@
         if (confEmail) confEmail.textContent = state.client.email;
     }
 
-    function submitOrder() {
+    function showSubmitError(message) {
+    const el = document.getElementById('submitError');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.toggle('visible', message !== '');
+  }
+
+  function submitOrder() {
         collectClientData();
-        if (!validateStep(4)) return;
+        showSubmitError('');
+    if (!validateStep(4)) {
+      const firstError = document.querySelector('#step-4 .wizard-input.error, #step-4 .error-msg.visible');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
 
         const submitBtn = document.getElementById('submitBtn');
         if (submitBtn) {
@@ -558,7 +568,7 @@
                 try { body = JSON.parse(txt); }
                 catch (e) { throw new Error('Réponse inattendue du serveur. Réessayez ou écrivez à contact@code4u.fr.'); }
                 if (!res.ok || !body.success) {
-                    throw new Error(body.error || 'Impossible d enregistrer votre demande');
+                    throw new Error(body.error || 'Impossible d’enregistrer votre demande');
                 }
                 return body;
             });
@@ -569,12 +579,12 @@
             goToStep(5);
         })
         .catch(function (error) {
-            window.alert(error.message || 'Impossible d enregistrer votre demande. Merci de reessayer.');
+            showSubmitError(error.message || 'Impossible d’enregistrer votre demande. Merci de réessayer.');
         })
         .finally(function () {
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = 'Envoyer ma commande 🚀';
+                submitBtn.innerHTML = 'Recevoir mon devis gratuit';
             }
         });
     }

@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO - Page Développement Web -->
-    <title>Développeur Informatique Metz - Création Site Web 599€ | Code4U</title>
-    <meta name="title" content="Développeur Informatique Metz - Création Site Web 599€ | Code4U">
-    <meta name="description" content="Développeur informatique à Metz : création de sites web (vitrine 599€, e-commerce 1490€). Informaticien web Metz, Lorraine. React, Laravel. Devis gratuit 24h.">
+    <title>Création de site internet à Metz dès 599 € | Code4U</title>
+    <meta name="title" content="Création de site internet à Metz dès 599 € | Code4U">
+    <meta name="description" content="Création de site internet à Metz et en Moselle : site vitrine dès 599 €, boutique en ligne dès 1 490 €. Un seul interlocuteur, devis gratuit sous 24 h.">
     <meta name="keywords" content="développeur informatique Metz, création site web Metz, informaticien Metz, site vitrine Metz 599€, développeur web Metz, e-commerce Metz, programmeur web Lorraine">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="author" content="Pacôme VANTINI - Code4U">
@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://code4u.fr/web">
     <meta property="og:title" content="Développeur Informatique Metz - Création Site Web | Code4U">
     <meta property="og:description" content="Développeur informatique à Metz : sites web 599€, e-commerce. Devis gratuit 24h.">
-    <meta property="og:image" content="https://code4u.fr/assets/images/logo-carre.png">
+    <meta property="og:image" content="https://code4u.fr/assets/images/partage-code4u.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="fr_FR">
@@ -28,18 +28,16 @@
     <meta property="twitter:url" content="https://code4u.fr/web">
     <meta property="twitter:title" content="Développeur Informatique Metz - Site Web | Code4U">
     <meta property="twitter:description" content="Site vitrine 599€, e-commerce 1490€. Devis gratuit 24h.">
-    <meta property="twitter:image" content="https://code4u.fr/assets/images/logo-carre.png">
+    <meta property="twitter:image" content="https://code4u.fr/assets/images/partage-code4u.jpg">
     
     <!-- Canonical -->
     <link rel="canonical" href="https://code4u.fr/web">
-    <link rel="icon" type="image/png" href="assets/images/logo-carre.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="assets/images/favicon-48.png" sizes="48x48">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/web.css">
     <link rel="stylesheet" href="assets/css/platform.css">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
 </head>
 <body class="web-page">
     <!-- Header Template -->
@@ -83,8 +81,8 @@
                         En tant que <strong>développeur informatique à Metz</strong>, je crée des sites web modernes et performants pour votre entreprise. Sites vitrines dès 599€, e-commerce, applications web : solutions sur mesure en Lorraine et Grand Est.
                     </p>
                     <div class="web-hero-actions">
-                        <a href="/#contact" class="btn btn-primary btn-lg" data-cta="web_hero_devis" aria-label="Demander un devis pour un site web">
-                            <span>Demander un devis</span>
+                        <a href="commander.html" class="btn btn-primary btn-lg" data-cta="web_hero_devis">
+                            <span>Estimer mon site</span>
                             <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
                         <a href="#services" class="btn btn-secondary btn-lg" data-cta="web_hero_services">
@@ -137,6 +135,7 @@
                         <div class="service-price">
                             <small>À partir de</small> 599€
                         </div>
+                        <a href="commander.html?service=vitrine" class="service-estimate">Estimer ce projet <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                     <div class="service-card">
                         <div class="service-icon">
@@ -153,6 +152,7 @@
                         <div class="service-price">
                             <small>À partir de</small> 1 490€
                         </div>
+                        <a href="commander.html?service=ecommerce" class="service-estimate">Estimer ce projet <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                     <div class="service-card">
                         <div class="service-icon">
@@ -169,6 +169,7 @@
                         <div class="service-price">
                             <small>Sur</small> devis
                         </div>
+                        <a href="commander.html?service=webapp" class="service-estimate">Estimer ce projet <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
@@ -405,6 +406,22 @@
     
     <div id="footer-placeholder"></div>
     
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Création de site internet à Metz",
+      "serviceType": "Création de site internet",
+      "url": "https://code4u.fr/web",
+      "provider": { "@type": "LocalBusiness", "@id": "https://code4u.fr/#localbusiness", "name": "Code4U" },
+      "areaServed": ["Metz", "Moselle", "Grand Est"],
+      "offers": [
+        { "@type": "Offer", "name": "Site vitrine", "priceCurrency": "EUR", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 599, "priceCurrency": "EUR" } },
+        { "@type": "Offer", "name": "Boutique en ligne", "priceCurrency": "EUR", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 1490, "priceCurrency": "EUR" } }
+      ]
+    }
+    </script>
+
     <script src="assets/js/template-loader.js"></script>
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/web.js" defer></script>
