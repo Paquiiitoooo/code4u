@@ -44,12 +44,12 @@
             icon: 'fa-globe',
             basePrice: 599,
             options: [
-                { id: 'pages',      name: 'Pages supplémentaires (+5 pages)',  desc: 'Ajoutez 5 pages à votre site',                    price: 150, icon: 'fa-copy' },
-                { id: 'blog',       name: 'Blog intégré',                       desc: 'Système de blog avec gestion des articles',        price: 200, icon: 'fa-newspaper' },
-                { id: 'animations', name: 'Animations avancées',                desc: 'Effets et transitions premium',                    price: 100, icon: 'fa-wand-magic-sparkles' },
-                { id: 'multilang',  name: 'Multi-langues (FR/EN)',              desc: 'Version anglaise de votre site',                   price: 300, icon: 'fa-language' },
-                { id: 'booking',    name: 'Formulaire de réservation',          desc: 'Agenda en ligne avec prise de RDV',                price: 150, icon: 'fa-calendar-check' },
-                { id: 'gallery',    name: 'Galerie photos professionnelle',     desc: 'Galerie avec lightbox et filtres',                 price: 100, icon: 'fa-images' }
+                { id: 'pages',      name: 'Pages supplémentaires (+5 pages)',  desc: 'Ajoutez 5 pages à votre site',                    price: 90, icon: 'fa-copy' },
+                { id: 'blog',       name: 'Blog intégré',                       desc: 'Système de blog avec gestion des articles',        price: 120, icon: 'fa-newspaper' },
+                { id: 'animations', name: 'Animations avancées',                desc: 'Effets et transitions premium',                    price: 50, icon: 'fa-wand-magic-sparkles' },
+                { id: 'multilang',  name: 'Multi-langues (FR/EN)',              desc: 'Version anglaise de votre site',                   price: 150, icon: 'fa-language' },
+                { id: 'booking',    name: 'Formulaire de réservation',          desc: 'Agenda en ligne avec prise de RDV',                price: 90, icon: 'fa-calendar-check' },
+                { id: 'gallery',    name: 'Galerie photos professionnelle',     desc: 'Galerie avec lightbox et filtres',                 price: 50, icon: 'fa-images' }
             ]
         },
         ecommerce: {
@@ -57,12 +57,12 @@
             icon: 'fa-shopping-bag',
             basePrice: 1490,
             options: [
-                { id: 'products500',  name: "Jusqu'à 500 produits",            desc: 'Catalogue étendu (vs 100 standard)',               price: 300, icon: 'fa-boxes-stacked' },
-                { id: 'multipay',     name: 'Paiements multiples',             desc: 'PayPal, virement, CB supplémentaires',             price: 200, icon: 'fa-credit-card' },
-                { id: 'loyalty',      name: 'Programme fidélité',              desc: 'Points, récompenses, coupons',                     price: 400, icon: 'fa-award' },
-                { id: 'multicurrency',name: 'Multi-devises',                   desc: 'EUR, USD, GBP automatiques',                       price: 300, icon: 'fa-coins' },
-                { id: 'pwa',          name: 'App mobile PWA',                  desc: 'Votre boutique installable sur mobile',            price: 500, icon: 'fa-mobile-screen' },
-                { id: 'reviews',      name: 'Module avis clients',             desc: 'Système de notation et commentaires',              price: 150, icon: 'fa-star' }
+                { id: 'products500',  name: "Jusqu'à 500 produits",            desc: 'Catalogue étendu (vs 100 standard)',               price: 150, icon: 'fa-boxes-stacked' },
+                { id: 'multipay',     name: 'Paiements multiples',             desc: 'PayPal, virement, CB supplémentaires',             price: 90, icon: 'fa-credit-card' },
+                { id: 'loyalty',      name: 'Programme fidélité',              desc: 'Points, récompenses, coupons',                     price: 200, icon: 'fa-award' },
+                { id: 'multicurrency',name: 'Multi-devises',                   desc: 'EUR, USD, GBP automatiques',                       price: 150, icon: 'fa-coins' },
+                { id: 'pwa',          name: 'App mobile PWA',                  desc: 'Votre boutique installable sur mobile',            price: 200, icon: 'fa-mobile-screen' },
+                { id: 'reviews',      name: 'Module avis clients',             desc: 'Système de notation et commentaires',              price: 80, icon: 'fa-star' }
             ]
         },
         webapp: {
@@ -70,12 +70,12 @@
             icon: 'fa-code',
             basePrice: 1199,
             options: [
-                { id: 'auth',          name: 'Authentification utilisateurs',  desc: 'Inscription, connexion, profils',                  price: 200, icon: 'fa-user-lock' },
-                { id: 'roles',         name: 'Rôles et permissions',           desc: 'Gestion fine des accès par rôle',                  price: 300, icon: 'fa-shield-halved' },
-                { id: 'api',           name: 'API REST complète',               desc: 'Endpoints documentés, tokens JWT',                 price: 400, icon: 'fa-plug' },
-                { id: 'analytics',     name: 'Tableau de bord analytics',      desc: 'Graphiques, statistiques, KPIs',                   price: 350, icon: 'fa-chart-line' },
-                { id: 'notifications', name: 'Notifications email/SMS',        desc: 'Alertes automatisées par événement',               price: 250, icon: 'fa-bell' },
-                { id: 'export',        name: 'Export données (PDF/Excel)',      desc: 'Génération de rapports automatiques',              price: 200, icon: 'fa-file-export' }
+                { id: 'auth',          name: 'Authentification utilisateurs',  desc: 'Inscription, connexion, profils',                  price: 90, icon: 'fa-user-lock' },
+                { id: 'roles',         name: 'Rôles et permissions',           desc: 'Gestion fine des accès par rôle',                  price: 150, icon: 'fa-shield-halved' },
+                { id: 'api',           name: 'API REST complète',               desc: 'Endpoints documentés, tokens JWT',                 price: 200, icon: 'fa-plug' },
+                { id: 'analytics',     name: 'Tableau de bord analytics',      desc: 'Graphiques, statistiques, KPIs',                   price: 180, icon: 'fa-chart-line' },
+                { id: 'notifications', name: 'Notifications email/SMS',        desc: 'Alertes automatisées par événement',               price: 120, icon: 'fa-bell' },
+                { id: 'export',        name: 'Export données (PDF/Excel)',      desc: 'Génération de rapports automatiques',              price: 90, icon: 'fa-file-export' }
             ]
         },
         mobile_native: {
@@ -83,13 +83,13 @@
             icon: 'fa-mobile-screen-button',
             basePrice: 1990,
             options: [
-                { id: 'dual_platform',  name: 'Publication iOS + Android',       desc: 'Version App Store et Google Play',                price: 700, icon: 'fa-mobile-screen' },
-                { id: 'push',           name: 'Notifications push',              desc: 'Alertes ciblées pour vos utilisateurs',           price: 300, icon: 'fa-bell' },
-                { id: 'mobile_auth',    name: 'Comptes utilisateurs',            desc: 'Connexion sécurisée et profils mobiles',          price: 350, icon: 'fa-user-lock' },
-                { id: 'api_backend',    name: 'API et backend connecté',         desc: 'Synchronisation avec site, ERP ou espace admin',   price: 600, icon: 'fa-plug' },
-                { id: 'payments',       name: 'Paiements intégrés',              desc: 'Stripe, achat de service ou paiement mobile',      price: 450, icon: 'fa-credit-card' },
-                { id: 'offline_sync',   name: 'Mode hors ligne + synchronisation', desc: 'Données disponibles même sans réseau',          price: 500, icon: 'fa-rotate' },
-                { id: 'store_release',  name: 'Accompagnement stores',           desc: 'Préparation des fiches et publication accompagnée', price: 350, icon: 'fa-store' }
+                { id: 'dual_platform',  name: 'Publication iOS + Android',       desc: 'Version App Store et Google Play',                price: 300, icon: 'fa-mobile-screen' },
+                { id: 'push',           name: 'Notifications push',              desc: 'Alertes ciblées pour vos utilisateurs',           price: 150, icon: 'fa-bell' },
+                { id: 'mobile_auth',    name: 'Comptes utilisateurs',            desc: 'Connexion sécurisée et profils mobiles',          price: 150, icon: 'fa-user-lock' },
+                { id: 'api_backend',    name: 'API et backend connecté',         desc: 'Synchronisation avec site, ERP ou espace admin',   price: 300, icon: 'fa-plug' },
+                { id: 'payments',       name: 'Paiements intégrés',              desc: 'Stripe, achat de service ou paiement mobile',      price: 250, icon: 'fa-credit-card' },
+                { id: 'offline_sync',   name: 'Mode hors ligne + synchronisation', desc: 'Données disponibles même sans réseau',          price: 300, icon: 'fa-rotate' },
+                { id: 'store_release',  name: 'Accompagnement stores',           desc: 'Préparation des fiches et publication accompagnée', price: 120, icon: 'fa-store' }
             ]
         },
         logiciel: {
@@ -97,12 +97,12 @@
             icon: 'fa-robot',
             basePrice: 499,
             options: [
-                { id: 'gui',    name: 'Interface graphique (GUI)',              desc: 'Interface utilisateur avec Tkinter/PyQt',          price: 300, icon: 'fa-desktop' },
-                { id: 'db',     name: 'Connexion base de données',             desc: 'MySQL, PostgreSQL, SQLite',                        price: 200, icon: 'fa-database' },
-                { id: 'excel',  name: 'Traitement fichiers Excel/CSV',         desc: 'Lecture, transformation, exports',                  price: 150, icon: 'fa-file-excel' },
-                { id: 'email',  name: 'Envoi emails automatiques',             desc: 'Notifications et rapports par email',              price: 100, icon: 'fa-envelope' },
-                { id: 'pdf',    name: 'Rapport PDF automatique',               desc: 'Génération de PDF avec données',                   price: 200, icon: 'fa-file-pdf' },
-                { id: 'deploy', name: 'Déploiement serveur',                   desc: 'Mise en production sur VPS/cloud',                 price: 250, icon: 'fa-cloud-upload-alt' }
+                { id: 'gui',    name: 'Interface graphique (GUI)',              desc: 'Interface utilisateur avec Tkinter/PyQt',          price: 150, icon: 'fa-desktop' },
+                { id: 'db',     name: 'Connexion base de données',             desc: 'MySQL, PostgreSQL, SQLite',                        price: 100, icon: 'fa-database' },
+                { id: 'excel',  name: 'Traitement fichiers Excel/CSV',         desc: 'Lecture, transformation, exports',                  price: 70, icon: 'fa-file-excel' },
+                { id: 'email',  name: 'Envoi emails automatiques',             desc: 'Notifications et rapports par email',              price: 50, icon: 'fa-envelope' },
+                { id: 'pdf',    name: 'Rapport PDF automatique',               desc: 'Génération de PDF avec données',                   price: 80, icon: 'fa-file-pdf' },
+                { id: 'deploy', name: 'Déploiement serveur',                   desc: 'Mise en production sur VPS/cloud',                 price: 100, icon: 'fa-cloud-upload-alt' }
             ]
         }
     };
