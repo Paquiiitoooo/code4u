@@ -10,6 +10,13 @@
     # Dossiers internes : jamais servis au public
     RewriteRule ^(logs|database|docs)(/|$) - [F,L]
     
+    # Une seule adresse pour le site : www.code4u.fr renvoie vers code4u.fr
+    # (lectures seulement, pour ne pas perdre un envoi de formulaire)
+    RewriteCond %{HTTP_HOST} ^www\.code4u\.fr$ [NC]
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule ^(.*)$ https://code4u.fr/$1 [R=301,L]
+
     # Redirection HTTPS (si SSL activé)
     # RewriteCond %{HTTPS} off
     # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
