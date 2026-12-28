@@ -2911,3 +2911,8 @@ select {
 
 /* Les ancres ne passent plus sous le menu fixe */
 section[id] { scroll-margin-top: 72px; }
+
+/* Pages de service : trois offres, trois colonnes */
+@media (min-width: 861px) {
+    .web-page .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

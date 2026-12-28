@@ -131,6 +131,8 @@
     function animateCounter(statElement) {
         const numberElement = statElement.querySelector('.stat-number');
         if (!numberElement || numberElement.dataset.animated) return;
+        // Un prix ou un délai ne défile pas : il afficherait une valeur fausse pendant l'animation
+        if (/[€h]/.test(numberElement.textContent)) return;
         
         numberElement.dataset.animated = 'true';
         const text = numberElement.textContent.trim();
