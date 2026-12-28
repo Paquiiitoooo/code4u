@@ -51,7 +51,12 @@
             if (!toggle) return;
             document.body.classList.toggle('nav-open', open);
             toggle.setAttribute('aria-expanded', String(open));
-            toggle.textContent = open ? 'Fermer' : 'Menu';
+            toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+            // Le reste de la page n'est plus atteignable tant que le menu est ouvert
+            ['main-content', 'footer-placeholder'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.inert = open;
+            });
             if (window.code4uLenis) window.code4uLenis[open ? 'stop' : 'start']();
         }
         function setSub(open) {
@@ -71,7 +76,14 @@
             if (sub && sub.classList.contains('is-open')) { setSub(false); subButton.focus(); }
             if (document.body.classList.contains('nav-open')) { setMenu(false); toggle.focus(); }
         });
+        var ask = header.querySelector('#menuAsk');
+        if (ask) ask.addEventListener('click', function () {
+            setMenu(false);
+            var chat = document.getElementById('chatbotToggle');
+            if (chat) chat.click();
+        });
         header.querySelectorAll('nav a').forEach(function (link) {
+            if (link.pathname === location.pathname && !link.hash) link.setAttribute('aria-current', 'page');
             link.addEventListener('click', function () { setMenu(false); setSub(false); });
         });
         window.matchMedia('(min-width: 1241px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
@@ -115,7 +127,10 @@
         /* Visible après le haut de page, masquée devant le formulaire */
         if (byId('mobileCtaBar')) {
             var contact = byId('contact');
+            var lastY = window.scrollY;
             var update = function () {
+                var y = window.scrollY;
+                if (Math.abs(y - lastY) > 6) { document.body.classList.toggle('is-reading', y > lastY); lastY = y; }
                 var rect = contact ? contact.getBoundingClientRect() : null;
                 var onContact = rect && rect.top < window.innerHeight * 0.8 && rect.bottom > 0;
                 document.body.classList.toggle('has-cta-bar', window.scrollY > 500 && !onContact);

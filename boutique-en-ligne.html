@@ -25,7 +25,7 @@
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
     <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/socle.css?v=3b070ed5">
-    <link rel="stylesheet" href="/assets/css/site.css?v=c1f9bf29">
+    <link rel="stylesheet" href="/assets/css/site.css?v=0ca40824">
     <meta name="theme-color" content="#071226">
 </head>
 <body>
@@ -33,7 +33,7 @@
 <header class="hd" id="navbar">
     <div class="container hd__in">
         <a href="/" class="hd__logo"><img src="/assets/images/logo-ardoise.webp" width="640" height="109" alt="Code4U, accueil"></a>
-        <button class="hd__toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+        <button class="hd__toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu"><span></span><span></span></button>
         <nav class="hd__nav" id="mainNav" aria-label="Navigation principale" data-lenis-prevent>
             <ul>
                 <li class="hd__sub" id="servicesMenu">
@@ -57,6 +57,7 @@
             <div class="hd__side">
                 <button class="hd__theme theme-toggle" id="themeToggleOption" type="button" aria-label="Basculer en thème clair ou sombre"><i class="fas fa-moon" aria-hidden="true"></i></button>
                 <a href="/espace-client.html">Espace client</a>
+                <button class="hd__ask" id="menuAsk" type="button">Une question ?</button>
                 <a href="tel:+33652372636" data-cta="header_call">06 52 37 26 36</a>
                 <a href="/commander.html" class="btn" data-cta="header_devis">Estimer mon projet</a>
             </div>
@@ -191,7 +192,7 @@
 <!-- Barre d'action mobile -->
 <div class="mobile-cta-bar" id="mobileCtaBar">
     <a href="tel:+33652372636" class="mobile-cta-bar__call" data-cta="mobile_bar_call">Appeler</a>
-    <a href="/commander.html" class="mobile-cta-bar__quote" data-cta="mobile_bar_devis">Estimer mon projet</a>
+    <a href="/commander.html" class="btn" data-cta="mobile_bar_devis">Estimer mon projet</a>
 </div>
 
 <!-- Assistant -->
@@ -297,7 +298,7 @@
     </script>
 
     <script src="/assets/js/lenis.min.js?v=8258f63f" defer></script>
-    <script src="/assets/js/main.js?v=a7eaa9f5" defer></script>
+    <script src="/assets/js/main.js?v=dac1c196" defer></script>
     <script src="/assets/js/chatbot-ai.js?v=f50d9825" defer></script>
     <script src="/assets/js/template-loader.js?v=ac674181" defer></script>
 </body>
