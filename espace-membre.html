@@ -3,17 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
     <title>Suivi de Ticket - Code4U</title>
     <meta name="description" content="Consultez votre ticket de support avec votre code d'accès">
     <link rel="icon" type="image/png" href="assets/images/favicon-48.png" sizes="48x48">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/platform.css">
-    <link rel="stylesheet" href="assets/css/fonts.css">
-    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=4151a90d">
+    <link rel="stylesheet" href="assets/css/platform.css?v=f584b8ed">
+    <link rel="stylesheet" href="assets/css/fonts.css?v=0ad82fac">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css?v=d712b52e">
+    <link rel="stylesheet" href="assets/css/site.css?v=c1f9bf29">
+    <link rel="stylesheet" href="assets/css/espace.css?v=10c289c3">
     <style>
         .member-section {
             padding: 2rem 1rem;
-            padding-top: calc(2rem + 180px); /* Add space for fixed navbar (top-bar + navbar) */
+            padding-top: 3.5rem;
             min-height: 80vh;
         }
         .member-container {
@@ -42,7 +45,7 @@
         }
         .member-card:hover {
             box-shadow: var(--shadow-lg);
-            transform: translateY(-2px);
+            
         }
         .ticket-layout {
             display: grid;
@@ -95,6 +98,7 @@
             max-width: 75%;
             animation: slideIn 0.3s ease-out;
         }
+        @media (prefers-reduced-motion: reduce) { .chat-message { animation: none; } }
         @keyframes slideIn {
             from {
                 opacity: 0;
@@ -115,13 +119,13 @@
         }
         .message-bubble {
             padding: 0.875rem 1.25rem;
-            border-radius: 1.25rem;
+            border-radius: 4px;
             word-wrap: break-word;
             position: relative;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
         .chat-message.customer .message-bubble {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color, #00e5ff) 100%);
+            background: var(--slate);
             color: white;
             border-bottom-right-radius: 0.25rem;
         }
@@ -183,7 +187,7 @@
             box-shadow: 0 0 0 3px rgba(45, 45, 45, 0.1);
         }
         .chat-send-btn {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color, #00e5ff) 100%);
+            background: var(--slate);
             color: white;
             border: none;
             padding: 0.875rem 1.5rem;
@@ -192,16 +196,16 @@
             font-size: 0.95rem;
             cursor: pointer;
             transition: var(--transition);
-            box-shadow: 0 4px 12px rgba(45, 45, 45, 0.2);
+            box-shadow: none;
             display: flex;
             align-items: center;
             gap: 0.5rem;
             min-height: 60px;
         }
         .chat-send-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(45, 45, 45, 0.3);
-            background: linear-gradient(135deg, var(--primary-hover, #1a1a1a) 0%, var(--secondary-color, #00e5ff) 100%);
+            
+            box-shadow: none;
+            background: var(--slate-2);
         }
         .chat-send-btn:disabled {
             opacity: 0.6;
@@ -231,8 +235,7 @@
             border-radius: var(--radius-sm);
             font-size: 0.85rem;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            
         }
         .member-card h2 {
             color: var(--text-primary);
@@ -293,7 +296,7 @@
             font-weight: 600;
         }
         .btn-submit {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color, #6366f1) 100%);
+            background: var(--slate);
             color: white;
             border: none;
             padding: 0.875rem 2rem;
@@ -302,16 +305,16 @@
             font-size: 1rem;
             cursor: pointer;
             transition: var(--transition);
-            box-shadow: 0 4px 12px rgba(0, 229, 255, 0.3);
+            box-shadow: none;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
         }
         .btn-submit:hover {
-            background: linear-gradient(135deg, var(--primary-hover, #00b8cc) 0%, #4f46e5 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0, 229, 255, 0.4);
+            background: var(--slate-2);
+            
+            box-shadow: none;
         }
         .btn-submit i {
             font-size: 1rem;
@@ -330,24 +333,10 @@
             position: relative;
             overflow: hidden;
         }
-        .ticket-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: var(--primary-color);
-            transition: var(--transition);
-        }
         .ticket-item:hover {
             border-color: var(--primary-color);
             box-shadow: var(--shadow-lg);
-            transform: translateY(-2px);
-        }
-        .ticket-item:hover::before {
-            width: 100%;
-            opacity: 0.05;
+            
         }
         .ticket-header {
             display: flex;
@@ -368,8 +357,7 @@
             border-radius: var(--radius-sm);
             font-size: 0.85rem;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            
         }
         .status-open {
             background: #e3f2fd;
@@ -440,7 +428,7 @@
     <div id="header-placeholder"></div>
     
 
-    <section class="member-section" id="main-content">
+    <main class="member-section" id="main-content">
         <div class="member-container">
             <div class="member-header">
                 <h1><i class="fas fa-ticket-alt"></i> Suivi de Ticket</h1>
@@ -450,7 +438,7 @@
             <div id="messageContainer"></div>
 
             <div class="member-card">
-                <div style="background: rgba(0, 229, 255, 0.1); border-left: 4px solid var(--primary-color); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                <div style="background: var(--paper); border: 1px solid var(--rule); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
                     <p style="margin: 0; color: var(--text-primary); font-size: 0.95rem; display: flex; align-items: flex-start; gap: 0.75rem;">
                         <i class="fas fa-info-circle" style="color: var(--primary-color); margin-top: 0.2rem;"></i>
                         <span>Utilisez le <strong>code d'accès secret</strong> que vous avez reçu par email lors de la création de votre ticket. Ce code vous permet d'accéder de manière sécurisée à votre ticket.</span>
@@ -499,7 +487,7 @@
                         <div class="chat-input-area">
                             <form id="messageForm">
                                 <div class="chat-input-wrapper">
-                                    <textarea id="messageInput" name="message" required 
+                                    <textarea id="messageInput" name="message" aria-label="Votre message" required 
                                               placeholder="Tapez votre message..." 
                                               rows="1"></textarea>
                                     <button type="submit" class="chat-send-btn" id="sendBtn">
@@ -513,7 +501,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 
     <script>
         let messageRefreshInterval = null;
@@ -860,9 +848,9 @@
     <!-- Footer Template -->
     <div id="footer-placeholder"></div>
     
-    <script src="assets/js/template-loader.js"></script>
-    <script src="assets/js/main.js" defer></script>
-    <script src="assets/js/chatbot-ai.js"></script>
+    <script src="assets/js/template-loader.js?v=ac674181"></script>
+    <script src="assets/js/main.js?v=a7eaa9f5" defer></script>
+    <script src="assets/js/chatbot-ai.js?v=f50d9825"></script>
 </body>
 </html>
 
