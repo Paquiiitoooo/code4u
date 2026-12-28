@@ -23,11 +23,11 @@
     RewriteRule ^index\.html$ / [R=301,L]
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{THE_REQUEST} \s/[^/\s?]+\.html[\s?]
-    RewriteRule ^(digitalisation|logiciel|donnees|application-web|application-mobile|connexion-erp|web|boutique-en-ligne|realisations|tarifs|a-propos|contact|mentions-legales|politique-confidentialite|cgv)\.html$ /$1 [R=301,L]
+    RewriteRule ^(digitalisation|logiciel|donnees|application-web|application-mobile|connexion-erp|web|boutique-en-ligne|realisations|realisation-and-studio|tarifs|a-propos|contact|mentions-legales|politique-confidentialite|cgv)\.html$ /$1 [R=301,L]
 
     # Même chose avec une barre finale : /web/ renvoie vers /web
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
-    RewriteRule ^(digitalisation|logiciel|donnees|application-web|application-mobile|connexion-erp|web|boutique-en-ligne|realisations|tarifs|a-propos|contact|mentions-legales|politique-confidentialite|cgv)/$ /$1 [R=301,L]
+    RewriteRule ^(digitalisation|logiciel|donnees|application-web|application-mobile|connexion-erp|web|boutique-en-ligne|realisations|realisation-and-studio|tarifs|a-propos|contact|mentions-legales|politique-confidentialite|cgv)/$ /$1 [R=301,L]
 
     # Redirection HTTPS (si SSL activé)
     # RewriteCond %{HTTPS} off
