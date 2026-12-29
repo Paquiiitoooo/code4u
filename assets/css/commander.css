@@ -7,7 +7,7 @@
 
 body {
   margin: 0;
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: 'Ubuntu', system-ui, sans-serif;
   background: #f2f5fa;
   color: #0b162b;
   overflow-x: hidden;
@@ -18,7 +18,7 @@ a { text-decoration: none; }
 /* Police d'affichage — cohérence typographique avec le site */
 h1, h2, h3, h4,
 .step-name, .form-section-title, .quote-card-title, .recap-service-name, .sidebar-logo-text {
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: 'Ubuntu', system-ui, sans-serif;
   letter-spacing: 0;
 }
 
@@ -1000,7 +1000,7 @@ h1, h2, h3, h4 { letter-spacing: -.025em; text-wrap: balance; }
 .wizard-sidebar :focus-visible { outline-color: #8fb8ff; }
 .sidebar-logo { margin: 0 0 1.75rem -14px; padding: 0; border: 0; }
 .sidebar-logo img { width: 190px; height: auto; }
-h1.sidebar-title { margin: 0 0 1.75rem; color: #fff; font: 600 1.75rem/1.15 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: -.025em; }
+h1.sidebar-title { margin: 0 0 1.75rem; color: #fff; font: 600 1.75rem/1.15 'Ubuntu', system-ui, sans-serif; letter-spacing: -.025em; }
 .step-indicator { position: relative; align-items: flex-start; margin: 0; padding: 0 0 1.35rem; border-radius: 0; background: none !important; color: #b7c4dc; }
 .step-indicator:not([data-step="5"])::after { content: ''; position: absolute; left: 17px; top: 40px; bottom: 4px; width: 2px; background: #263a5e; }
 .step-connector { display: none; }

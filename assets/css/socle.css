@@ -1,7 +1,9 @@
 /* Police du site (licence SIL OFL 1.1) et icônes utilisées sur les pages publiques.
    Icônes tirées de Font Awesome Free 6.5.0 (icônes CC BY 4.0, police SIL OFL 1.1).
    Pour ajouter une icône, il faut refaire les fichiers icones-*.woff2. */
-@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('../fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Ubuntu'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/ubuntu-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Ubuntu'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/ubuntu-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Ubuntu'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('../fonts/ubuntu-latin-700-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Icones'; font-style: normal; font-weight: 900; font-display: block; src: url('../fonts/icones-solid.woff2') format('woff2'); }
 @font-face { font-family: 'Icones marques'; font-style: normal; font-weight: 400; font-display: block; src: url('../fonts/icones-marques.woff2') format('woff2'); }
 .fas, .fa-solid, .far, .fab { display: inline-block; font-family: 'Icones'; font-style: normal; font-weight: 900; font-variant: normal; line-height: 1; text-rendering: auto; -webkit-font-smoothing: antialiased; }

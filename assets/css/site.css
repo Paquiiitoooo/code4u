@@ -26,7 +26,7 @@
 
     --n: 1; --i: 0;
 
-    --font: 'Schibsted Grotesk', system-ui, sans-serif;
+    --font: 'Ubuntu', system-ui, sans-serif;
     --g: clamp(1.25rem, 4vw, 3.5rem);
     --space: clamp(4.5rem, 8.5vw, 8rem);
     --r-s: 10px;
