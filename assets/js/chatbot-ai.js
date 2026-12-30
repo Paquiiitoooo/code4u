@@ -5,6 +5,7 @@
     var TICKET_ENDPOINT = '/admin/api/chatbot-ticket.php';
     var MAX_HISTORY = 8;
 
+    var openerElement = null;
     var isInitialized = false;
     var hasWelcomed = false;
     var isSending = false;
@@ -43,6 +44,10 @@
             }
         });
 
+        document.getElementById('chatbotWindow').addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') closeChatbot();
+        });
+
         isInitialized = true;
         return true;
     }
@@ -65,7 +70,9 @@
 
         if (!chatbotWindow) return;
 
+        openerElement = document.activeElement;
         chatbotWindow.classList.add('active');
+        document.getElementById('chatbotToggle')?.setAttribute('aria-expanded', 'true');
 
         if (!hasWelcomed) {
             resetMessages();
@@ -83,6 +90,10 @@
 
     function closeChatbot() {
         document.getElementById('chatbotWindow')?.classList.remove('active');
+        var toggle = document.getElementById('chatbotToggle');
+        toggle?.setAttribute('aria-expanded', 'false');
+        if (openerElement && openerElement.offsetParent) openerElement.focus();
+        else toggle?.focus();
     }
 
     async function sendMessage() {

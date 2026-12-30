@@ -440,22 +440,6 @@ h3 { font-size: 1.375rem; line-height: 1.25; letter-spacing: -.015em; }
 .legal-date, .legal-footer { margin-top: 3rem; color: var(--ink-2); }
 
 /* ---- Cookies, barre mobile, assistant ------------------------------------- */
-.ck { position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 60; width: min(27rem, calc(100vw - 2.5rem)); padding: 1.25rem; background: var(--field); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--r-s); box-shadow: 0 18px 40px -18px var(--shadow); display: none; }
-.ck.visible { display: block; }
-.ck p { font-size: 1rem; line-height: 1.45; }
-.ck__actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-.ck__btn { flex: 1 1 auto; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--ink); border-radius: var(--r-s); background: none; color: var(--ink); font-weight: 600; font-size: 1rem; cursor: pointer; }
-.ck__btn:hover { background: var(--ink); color: var(--paper); }
-.ck__btn--plain { border-color: transparent; text-decoration: underline; }
-.ckm { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; padding: 1.25rem; background: rgb(14 23 40 / .6); }
-.ckm.active { display: grid; }
-.ckm__box { width: min(32rem, 100%); padding: 1.75rem; background: var(--field); color: var(--ink); border-radius: var(--r-s); }
-.ckm__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.ckm__close { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; }
-.ckm__row { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
-.ckm__row strong { display: block; }
-.ckm__row small { font-size: 1rem; color: var(--ink-2); }
-.ckm__row input { flex: none; width: 24px; height: 24px; accent-color: var(--link); }
 
 .mobile-cta-bar { display: none; }
 /* Sur téléphone, la barre revient quand on remonte la page, et laisse lire quand on descend */
@@ -465,7 +449,6 @@ h3 { font-size: 1.375rem; line-height: 1.25; letter-spacing: -.015em; }
     .mobile-cta-bar a { font-weight: 600; }
     .mobile-cta-bar__call { display: inline-flex; align-items: center; min-height: 48px; }
     .mobile-cta-bar .btn { min-height: 48px; }
-    .ck { left: 0; right: 0; bottom: 0; width: auto; border-width: 1px 0 0; border-radius: 0; padding: 1rem var(--g) calc(1rem + env(safe-area-inset-bottom)); }
 }
 
 .chatbot-toggle { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 54; min-height: 50px; padding: 0 1.1rem; border: 1px solid transparent; border-radius: var(--r-s); background: var(--night); color: var(--white); font-weight: 600; cursor: pointer; }
@@ -681,8 +664,6 @@ body:not(.has-cta-bar) .chatbot-toggle { display: none; }
     .faq__grid { gap: 1.25rem; }
 
     /* Contact : la question occupe l'écran, sans boîte dans la boîte */
-    .ck__actions { flex-wrap: nowrap; margin-top: .75rem; }
-    .ck__btn { flex: 1; padding: 0 .4rem; white-space: nowrap; }
     .chatbot-window { inset: auto 0 0; width: auto; height: min(36rem, 86dvh); border-width: 1px 0 0; }
     .talk { padding-bottom: 0; background: var(--night); }
     .talk__say > p { margin: .9rem 0 1.75rem; font-size: 1.0625rem; }
@@ -773,3 +754,23 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
     .reel { animation: none; }
 }
+
+/* ---- Accès au contenu, pages légales et rétractation --------------------------------------------- */
+.skip { position: absolute; left: 1rem; top: -6rem; z-index: 100; padding: .8rem 1.2rem; background: var(--white); color: var(--night); font-weight: 600; }
+.skip:focus { top: 1rem; }
+.chatbot-title { font-size: 1.125rem; font-weight: 600; }
+.legal-table { margin-top: 1.25rem; overflow-x: auto; }
+.legal-table table { width: 100%; min-width: 44rem; border-collapse: collapse; font-size: 1rem; }
+.legal-table :is(th, td) { padding: .75rem .75rem .75rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.legal-table th { font-weight: 600; }
+.legal-model { margin-top: 1.25rem; padding: 1.25rem; border: 1.5px solid #8b97ac; }
+.legal-form { margin-top: 1.5rem; }
+.legal-field { margin-bottom: 1.1rem; }
+.legal-field label { display: block; margin-bottom: .35rem; font-weight: 600; }
+.legal-field input { width: 100%; min-height: 52px; padding: .65rem .9rem; border: 1.5px solid #8b97ac; border-radius: var(--r-s); background: var(--field); color: var(--ink); }
+.legal-field [aria-invalid="true"] { border-color: var(--err); }
+.legal-section .legal-field p { margin-top: .35rem; font-size: 1rem; color: var(--ink-2); }
+.legal-trap { position: absolute; left: -9999px; }
+.legal-form dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.25rem; margin: 1rem 0 1.5rem; }
+.legal-form dt { font-weight: 600; }
+.legal-form dd { margin: 0; overflow-wrap: anywhere; }

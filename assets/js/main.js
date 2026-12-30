@@ -89,41 +89,9 @@
         window.matchMedia('(min-width: 1241px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
     });
 
-    /* ---- Pied de page : cookies (RGPD) et barre d'action mobile ---- */
+    /* ---- Pied de page : barre d'action mobile ---- */
     onTemplate('footer-placeholder', function () {
         var byId = function (id) { return document.getElementById(id); };
-        var banner = byId('cookieBanner');
-        var modal = byId('cookieModal');
-        var analytics = byId('cookieAnalytics');
-
-        function on(id, handler) { var el = byId(id); if (el) el.addEventListener('click', handler); }
-        function closeModal() { if (modal) modal.classList.remove('active'); }
-        function openModal() {
-            if (!modal) return;
-            if (analytics) analytics.checked = readStore('cookieAnalytics') === 'true';
-            modal.classList.add('active');
-            byId('cookieModalClose').focus();
-        }
-        function save(consent, withAnalytics) {
-            writeStore('cookieConsent', consent);
-            writeStore('cookieAnalytics', String(withAnalytics));
-            banner.classList.remove('visible');
-            closeModal();
-        }
-
-        if (banner) {
-            if (!readStore('cookieConsent')) banner.classList.add('visible');
-            on('cookieAccept', function () { save('all', true); });
-            on('cookieRejectBanner', function () { save('essential', false); });
-            on('cookieRejectAll', function () { save('essential', false); });
-            on('cookieSavePreferences', function () { save('custom', !!(analytics && analytics.checked)); });
-            on('cookiePreferences', openModal);
-            on('cookieSettingsFooter', function (e) { e.preventDefault(); openModal(); });
-            on('cookieModalClose', closeModal);
-            if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-        }
-
         /* Visible après le haut de page, masquée devant le formulaire */
         if (byId('mobileCtaBar')) {
             var contact = byId('contact');
@@ -280,7 +248,6 @@
                 if (!moveFocus) return;
                 steps[index].querySelector('legend').focus({ preventScroll: true });
                 if (contactForm.getBoundingClientRect().top < 80) contactForm.scrollIntoView();
-                if (typeof dataLayer !== 'undefined' && dataLayer.push) dataLayer.push({ event: 'contact_step', step: index + 1 });
             };
 
             // Champs de l'étape affichée : le navigateur montre lui-même ce qui manque
@@ -332,9 +299,6 @@
                         contactForm.replaceChildren(done);
                         done.focus({ preventScroll: true });
                         contactForm.scrollIntoView({ block: 'nearest' });
-                        // SEA / GA4 : conversion "demande de devis"
-                        if (typeof gtag === 'function') gtag('event', 'generate_lead', { method: 'contact_form' });
-                        if (typeof dataLayer !== 'undefined' && dataLayer.push) dataLayer.push({ event: 'form_submit_success', cta: 'contact_form' });
                     })
                     .catch(function () {
                         formMessage.textContent = 'Erreur. Réessayez ou contactez-nous par email.';

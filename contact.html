@@ -26,11 +26,12 @@
     <link rel="preload" href="/assets/fonts/ubuntu-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/ubuntu-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/socle.css?v=5036c908">
-    <link rel="stylesheet" href="/assets/css/site.css?v=f872b5bf">
+    <link rel="stylesheet" href="/assets/css/site.css?v=974531b2">
     <meta name="theme-color" content="#071226">
 </head>
 <body>
     <div id="header-placeholder"><!-- header -->
+<a class="skip" href="#main-content">Aller au contenu</a>
 <header class="hd" id="navbar">
     <div class="container hd__in">
         <a href="/" class="hd__logo"><img src="/assets/images/logo-ardoise.webp" width="640" height="109" alt="Code4U, accueil"></a>
@@ -185,41 +186,17 @@
                 <p class="ft__title">Légal</p>
                 <ul>
                     <li><a href="/mentions-legales">Mentions légales</a></li>
-                    <li><a href="/politique-confidentialite">Politique de confidentialité</a></li>
+                    <li><a href="/politique-confidentialite">Confidentialité</a></li>
+                    <li><a href="/cookies">Cookies</a></li>
+                    <li><a href="/cgu">CGU</a></li>
                     <li><a href="/cgv">CGV</a></li>
-                    <li><a href="#cookie-settings" id="cookieSettingsFooter" role="button">Gérer les cookies</a></li>
+                    <li><a href="/retractation">Rétractation et remboursement</a></li>
                 </ul>
             </div>
         </div>
-        <p class="ft__legal">&copy; 2026 Code4U, Pacôme Vantini, auto-entrepreneur. TVA non applicable, art. 293 B du CGI.</p>
+        <p class="ft__legal">&copy; 2026 Code4U, Pacôme Vantini EI, micro-entrepreneur, SIREN 101 274 983. TVA non applicable, art. 293 B du CGI.</p>
     </div>
 </footer>
-
-<!-- Bandeau cookies -->
-<div class="ck" id="cookieBanner" role="region" aria-label="Cookies">
-    <p>Les cookies de mesure d’audience ne sont utilisés qu’avec votre accord. Vous pouvez changer d’avis en bas de page.</p>
-    <div class="ck__actions">
-        <button class="ck__btn" type="button" id="cookieAccept">Tout accepter</button>
-        <button class="ck__btn" type="button" id="cookieRejectBanner">Tout refuser</button>
-        <button class="ck__btn ck__btn--plain" type="button" id="cookiePreferences">Préférences</button>
-    </div>
-</div>
-
-<!-- Préférences de cookies -->
-<div class="ckm" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
-    <div class="ckm__box">
-        <div class="ckm__head">
-            <h3 id="cookieModalTitle">Préférences de cookies</h3>
-            <button class="ckm__close" type="button" id="cookieModalClose" aria-label="Fermer"><i class="fas fa-times" aria-hidden="true"></i></button>
-        </div>
-        <label class="ckm__row"><span><strong>Cookies essentiels</strong><small>Nécessaires au fonctionnement du site</small></span><input type="checkbox" checked disabled></label>
-        <label class="ckm__row"><span><strong>Cookies analytiques</strong><small>Nous aident à améliorer le site</small></span><input type="checkbox" id="cookieAnalytics"></label>
-        <div class="ck__actions">
-            <button class="ck__btn" type="button" id="cookieRejectAll">Rejeter tout</button>
-            <button class="ck__btn" type="button" id="cookieSavePreferences">Enregistrer</button>
-        </div>
-    </div>
-</div>
 
 <!-- Barre d'action mobile -->
 <div class="mobile-cta-bar" id="mobileCtaBar">
@@ -228,10 +205,10 @@
 </div>
 
 <!-- Assistant -->
-<button class="chatbot-toggle" id="chatbotToggle" type="button">Une question ?</button>
-<div class="chatbot-window" id="chatbotWindow" data-lenis-prevent>
+<button class="chatbot-toggle" id="chatbotToggle" type="button" aria-expanded="false" aria-controls="chatbotWindow">Une question ?</button>
+<div class="chatbot-window" id="chatbotWindow" role="dialog" aria-label="Assistant IA Code4U" data-lenis-prevent>
     <div class="chatbot-header">
-        <h3>Assistant IA Code4U</h3>
+        <p class="chatbot-title">Assistant IA Code4U</p>
         <button class="chatbot-close" type="button" id="chatbotClose" aria-label="Fermer le chat"><i class="fas fa-times" aria-hidden="true"></i></button>
     </div>
     <div class="chatbot-messages" id="chatbotMessages" aria-live="polite">
@@ -240,7 +217,7 @@
         </div>
     </div>
     <div class="chatbot-legal-notice">
-        IA clairement signalée. En utilisant le chat, vous acceptez le traitement de votre message pour obtenir une réponse ou créer un ticket humain. <a href="/politique-confidentialite">Confidentialité</a>
+        Votre message est transmis à notre prestataire d’IA (Anthropic) pour préparer la réponse. Il n’est enregistré que si vous demandez un humain. <a href="/politique-confidentialite">Confidentialité</a>
     </div>
     <div class="chatbot-input">
         <input type="text" id="chatbotInput" placeholder="Tapez votre message..." aria-label="Votre message">
@@ -289,8 +266,8 @@
     </script>
 
     <script src="/assets/js/lenis.min.js?v=8258f63f" defer></script>
-    <script src="/assets/js/main.js?v=dac1c196" defer></script>
-    <script src="/assets/js/chatbot-ai.js?v=f50d9825" defer></script>
+    <script src="/assets/js/main.js?v=8fc57dcd" defer></script>
+    <script src="/assets/js/chatbot-ai.js?v=13ae3426" defer></script>
     <script src="/assets/js/template-loader.js?v=ac674181" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <title>Paiement securise - Code4U</title>
+    <title>Paiement sécurisé - Code4U</title>
     <link rel="icon" type="image/png" href="assets/images/favicon-48.png" sizes="48x48">
     <link rel="stylesheet" href="assets/css/socle.css?v=5036c908">
     <style>
@@ -110,7 +110,7 @@
         }
         .pay-tab.is-active {
             border-color: var(--brand);
-            color: var(--brand);
+            color: #0c4fc4;
             background: var(--brand-soft);
         }
         .pay-tab:disabled {
@@ -141,7 +141,7 @@
         }
         .field { margin-bottom: 1rem; }
         .field.full { grid-column: 1 / -1; }
-        label {
+        label, .field-label {
             display: block;
             color: var(--ink);
             font-size: 1rem;
@@ -180,6 +180,12 @@
             font-size: 1.35rem;
             margin-top: 0.8rem;
         }
+        .rights { margin-bottom: 1.25rem; font-size: 1rem; line-height: 1.5; }
+        .rights p { margin: 0 0 .6rem; }
+        .rights a { color: #0c4fc4; text-decoration: underline; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.25rem; padding: 1.5rem; }
+        .legal-links a { display: inline-flex; align-items: center; min-height: 44px; color: #4d5a72; font-size: 1rem; }
         .secure-note {
             display: flex;
             justify-content: center;
@@ -317,7 +323,7 @@
     </style>
 </head>
 <body>
-    <div class="loader" id="loader">Chargement du paiement...</div>
+    <div class="loader" id="loader" role="status">Chargement du paiement...</div>
     <div id="checkout" hidden>
         <header class="checkout-hero">
             <div class="hero-inner">
@@ -327,13 +333,13 @@
         <main class="checkout">
             <section class="panel payment">
                 <div class="back-row">
-                    <button class="back" type="button" id="backBtn"><i class="fas fa-arrow-left"></i> Retour</button>
-                    <span class="brand-name"><i class="fas fa-store"></i> Code4U</span>
+                    <button class="back" type="button" id="backBtn"><i class="fas fa-arrow-left" aria-hidden="true"></i> Retour</button>
+                    <span class="brand-name"><i class="fas fa-store" aria-hidden="true"></i> Code4U</span>
                 </div>
                 <h1 class="panel-title">Paiement</h1>
                 <form id="payment-form">
-                    <div class="payment-tabs" aria-label="Moyen de paiement">
-                        <button class="pay-tab is-active" type="button"><i class="fas fa-lock"></i> Carte</button>
+                    <div class="payment-tabs" role="group" aria-label="Moyen de paiement">
+                        <button class="pay-tab is-active" type="button"><i class="fas fa-lock" aria-hidden="true"></i> Carte</button>
                         <button class="pay-tab" type="button" disabled>PayPal</button>
                     </div>
                     <div class="email">
@@ -342,21 +348,21 @@
                     </div>
                     <div class="method">
                         <div class="field">
-                            <label for="card-number">Numero de carte</label>
+                            <span class="field-label">Numéro de carte</span>
                             <div class="stripe-field" id="card-number"></div>
                         </div>
                         <div class="card-grid">
                             <div class="field">
-                                <label for="card-expiry">Expiration</label>
+                                <span class="field-label">Expiration</span>
                                 <div class="stripe-field" id="card-expiry"></div>
                             </div>
                             <div class="field">
-                                <label for="card-cvc">CVC</label>
+                                <span class="field-label">CVC</span>
                                 <div class="stripe-field" id="card-cvc"></div>
                             </div>
                             <div class="field full">
                                 <label for="card-name">Nom sur la carte</label>
-                                <input class="input" id="card-name" autocomplete="cc-name" placeholder="Prenom et nom">
+                                <input class="input" id="card-name" autocomplete="cc-name" placeholder="Prénom et nom">
                             </div>
                             <div class="field full">
                                 <label for="billing-country">Pays</label>
@@ -370,20 +376,24 @@
                             </div>
                         </div>
                     </div>
-                    <button class="pay" id="submit" type="submit"><i class="fas fa-lock"></i> Payer</button>
-                    <p class="message" id="message"></p>
-                    <p class="secure-note"><i class="fas fa-lock"></i><span>Stripe - SSL 256-bit</span></p>
+                    <div class="rights" id="rights">
+                        <p id="rightsSubscription" hidden>Abonnement payé chaque mois et reconduit jusqu’à sa résiliation, possible en ligne dans l’espace client.</p>
+                        <p>Services réservés aux professionnels. Paiement soumis aux <a href="/cgv" target="_blank">CGV</a>. Vos données de paiement sont traitées par Stripe. <a href="/politique-confidentialite" target="_blank">Confidentialité</a></p>
+                    </div>
+                    <button class="pay" id="submit" type="submit"><i class="fas fa-lock" aria-hidden="true"></i> Payer</button>
+                    <p class="message" id="message" role="alert"></p>
+                    <p class="secure-note"><i class="fas fa-lock" aria-hidden="true"></i><span>Stripe - SSL 256-bit</span></p>
                     <span class="cards" aria-hidden="true">
-                        <i class="fab fa-cc-visa"></i>
-                        <i class="fab fa-cc-mastercard"></i>
-                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-visa" aria-hidden="true"></i>
+                        <i class="fab fa-cc-mastercard" aria-hidden="true"></i>
+                        <i class="fab fa-cc-amex" aria-hidden="true"></i>
                     </span>
                 </form>
-                <div class="error-box" id="checkoutError" hidden></div>
+                <div class="error-box" id="checkoutError" role="alert" hidden></div>
                 <div class="foot">
-                    <span>Propulse par <strong>Stripe</strong></span>
+                    <span>Propulsé par <strong>Stripe</strong></span>
                     <span>|</span>
-                    <span>Paiement securise</span>
+                    <span>Paiement sécurisé</span>
                 </div>
             </section>
             <aside class="panel summary-card">
@@ -407,8 +417,9 @@
                 </div>
             </aside>
         </main>
+        <footer><nav class="legal-links" aria-label="Informations légales"><a href="/mentions-legales">Mentions légales</a><a href="/politique-confidentialite">Confidentialité</a><a href="/cookies">Cookies</a><a href="/cgu">CGU</a><a href="/cgv">CGV</a><a href="/retractation">Rétractation et remboursement</a></nav></footer>
     </div>
-    <noscript>JavaScript doit etre active pour payer en ligne.</noscript>
+    <noscript>JavaScript doit être activé pour payer en ligne.</noscript>
     <script>
         (function () {
             var API_BASE = 'https://api.erp.code4u.fr';
@@ -437,7 +448,7 @@
                         itemKey: 'subscription',
                         titlePrefix: 'Abonnement',
                         successPay: 'sub_success',
-                        invalidMessage: 'Lien d abonnement invalide.',
+                        invalidMessage: 'Lien d’abonnement invalide.',
                     };
                 }
                 return {
@@ -471,7 +482,7 @@
                     var existing = document.querySelector('script[data-stripe-js]');
                     var script = existing || document.createElement('script');
                     var timer = setTimeout(function () {
-                        reject(new Error('Stripe.js ne repond pas. Desactivez le bloqueur de publicite sur code4u.fr puis rechargez la page.'));
+                        reject(new Error('Stripe ne répond pas. Désactivez le bloqueur de publicité sur code4u.fr puis rechargez la page.'));
                     }, 10000);
                     script.onload = function () {
                         clearTimeout(timer);
@@ -479,7 +490,7 @@
                     };
                     script.onerror = function () {
                         clearTimeout(timer);
-                        reject(new Error('Stripe.js est bloque. Desactivez le bloqueur de publicite sur code4u.fr puis rechargez la page.'));
+                        reject(new Error('Stripe est bloqué. Désactivez le bloqueur de publicité sur code4u.fr puis rechargez la page.'));
                     };
                     if (!existing) {
                         script.src = 'https://js.stripe.com/v3/';
@@ -503,15 +514,15 @@
                 } catch (error) {
                     clearTimeout(timer);
                     if (error && error.name === 'AbortError') {
-                        throw new Error('L API de paiement ne repond pas. Le backend ERP doit etre redeploye ou redemarre.');
+                        throw new Error('Le paiement est indisponible pour le moment. Réessayez dans quelques minutes ou écrivez à contact@code4u.fr.');
                     }
-                    throw new Error('Impossible de joindre l API de paiement. Verifiez le serveur ERP et CORS.');
+                    throw new Error('Le paiement est indisponible pour le moment. Réessayez dans quelques minutes ou écrivez à contact@code4u.fr.');
                 }
                 clearTimeout(timer);
                 try {
                     data = raw ? JSON.parse(raw) : {};
                 } catch (error) {
-                    throw new Error('Reponse API invalide sur ' + path + '. Le backend ERP n est probablement pas a jour.');
+                    throw new Error('Le paiement est indisponible pour le moment. Réessayez dans quelques minutes ou écrivez à contact@code4u.fr.');
                 }
                 if (!response.ok || data.success === false) {
                     throw new Error(data.message || 'Paiement indisponible');
@@ -531,7 +542,7 @@
                     var details = await api(config.detailsPath);
                     var item = details[config.itemKey];
                     if (!item || !details.publishableKey) {
-                        throw new Error('Reponse de paiement incomplete. Le backend ERP doit etre redeploye.');
+                        throw new Error('Le paiement est indisponible pour le moment. Réessayez dans quelques minutes ou écrivez à contact@code4u.fr.');
                     }
                     var itemTitle = config.titlePrefix + ' ' + item.number + ' - Code4U';
                     document.getElementById('checkoutTitle').textContent = itemTitle;
@@ -539,7 +550,8 @@
                     document.getElementById('amount').textContent = money(item.amount);
                     document.getElementById('summaryAmount').textContent = money(item.amount);
                     document.getElementById('email').textContent = item.email || 'Client Code4U';
-                    submit.innerHTML = '<i class="fas fa-lock"></i> Payer ' + money(item.amount);
+                    document.getElementById('rightsSubscription').hidden = type !== 'subscription';
+                    submit.innerHTML = '<i class="fas fa-lock" aria-hidden="true"></i> Payer ' + money(item.amount) + (type === 'subscription' ? ' par mois' : '');
 
                     var intent = await api(config.intentPath, { method: 'POST' });
                     if (intent.checkoutUrl) {
@@ -548,7 +560,7 @@
                     }
                     clientSecret = intent.clientSecret;
                     if (!clientSecret) {
-                        throw new Error('Client secret Stripe manquant. Le backend ERP doit etre redeploye.');
+                        throw new Error('Le paiement est indisponible pour le moment. Réessayez dans quelques minutes ou écrivez à contact@code4u.fr.');
                     }
                     await loadStripeJs();
                     stripe = Stripe(details.publishableKey);
@@ -602,7 +614,7 @@
 
             setTimeout(function () {
                 if (!document.getElementById('loader').hidden) {
-                    showError('Chargement trop long. Le backend ERP ne répond pas (CORS ou serveur hors ligne). Contactez le support.');
+                    showError('Chargement trop long. Réessayez dans quelques minutes ou écrivez à contact@code4u.fr.');
                 }
             }, 13000);
 
@@ -629,7 +641,7 @@
                     },
                 });
                 if (result.error) {
-                    message.textContent = result.error.message || 'Paiement refuse.';
+                    message.textContent = result.error.message || 'Paiement refusé.';
                     submit.disabled = false;
                     return;
                 }

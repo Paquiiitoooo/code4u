@@ -13,8 +13,8 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 PAGES = [
     '404', 'a-propos', 'application-mobile', 'application-web', 'boutique-en-ligne', 'cgv',
-    'connexion-erp', 'contact', 'digitalisation', 'donnees', 'index', 'logiciel',
-    'mentions-legales', 'politique-confidentialite', 'realisations', 'realisation-and-studio', 'tarifs', 'web',
+    'cgu', 'connexion-erp', 'contact', 'cookies', 'digitalisation', 'donnees', 'index', 'logiciel',
+    'mentions-legales', 'politique-confidentialite', 'realisations', 'realisation-and-studio', 'retractation', 'tarifs', 'web',
     'prix-logiciel-sur-mesure', 'automatiser-taches-repetitives', 'logiciel-sur-mesure-ou-saas',
 ]
 
