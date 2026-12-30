@@ -283,6 +283,7 @@ Contexte autorisé :
 - Application mobile native iOS/Android à partir de 1 990 euros.
 - Logiciel sur mesure : sur devis.
 - Maintenance/support : à partir de 79 euros par mois.
+- Hébergement et nom de domaine : 49 euros par an ou 4,99 euros par mois, en plus du prix du projet.
 - Contact : contact@code4u.fr, 06 52 37 26 36, Metz / Grand Est.
 - Espace client : suivi devis, factures, paiements, tickets, documents, projets et abonnements support.
 
@@ -310,7 +311,7 @@ function fallbackReply(string $message, bool $handoffRequested): string {
         return "Je peux vous orienter vers une mise en relation humaine. Indiquez votre nom, votre email et votre demande dans le formulaire du chatbot ; un ticket sera créé pour que Code4U vous réponde.";
     }
     if (str_contains($text, 'prix') || str_contains($text, 'tarif') || str_contains($text, 'budget')) {
-        return "Tarifs indicatifs : site vitrine à partir de 599 €, site avec base de données à partir de 1 199 €, e-commerce à partir de 1 490 €, application mobile native à partir de 1 990 €, logiciel sur mesure sur devis, support à partir de 79 €/mois. Un devis précis dépend du besoin.";
+        return "Tarifs indicatifs : site vitrine à partir de 599 €, site avec base de données à partir de 1 199 €, e-commerce à partir de 1 490 €, application mobile native à partir de 1 990 €, logiciel sur mesure sur devis, support à partir de 79 €/mois, hébergement et domaine à 49 €/an ou 4,99 €/mois. Un devis précis dépend du besoin.";
     }
     if (str_contains($text, 'contact') || str_contains($text, 'telephone') || str_contains($text, 'téléphone')) {
         return "Vous pouvez contacter Code4U par email à contact@code4u.fr ou par téléphone au 06 52 37 26 36.";

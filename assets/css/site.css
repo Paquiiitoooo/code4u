@@ -763,7 +763,6 @@ html.lenis, html.lenis body { height: auto; }
 .legal-table table { width: 100%; min-width: 44rem; border-collapse: collapse; font-size: 1rem; }
 .legal-table :is(th, td) { padding: .75rem .75rem .75rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .legal-table th { font-weight: 600; }
-.legal-page .todo { background: #ffe3df; color: #8c1d13; }
 .legal-model { margin-top: 1.25rem; padding: 1.25rem; border: 1.5px solid #8b97ac; }
 .legal-form { margin-top: 1.5rem; }
 .legal-field { margin-bottom: 1.1rem; }
