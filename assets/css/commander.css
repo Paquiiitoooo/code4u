@@ -648,49 +648,10 @@ h1, h2, h3, h4,
 select.wizard-input { cursor: pointer; }
 select.wizard-input option { background: #ffffff; }
 
-.gdpr-wrap {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 1rem;
-  background: rgba(18, 97, 232, 0.03);
-  border-radius: 4px;
-  border: 1px solid rgba(18, 97, 232, 0.07);
-  cursor: pointer;
-  width: 100%;
-  font-family: inherit;
-  color: inherit;
-  text-align: left;
-}
 
-.gdpr-checkbox {
-  width: 18px;
-  height: 18px;
-  border: 2px solid rgba(18, 97, 232, 0.2);
-  border-radius: 4px;
-  flex-shrink: 0;
-  margin-top: 1px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color .15s, border-color .15s;
-}
 
-.gdpr-checkbox.checked {
-  background: #0b162b;
-  border-color: transparent;
-  color: white;
-  font-size: 1rem;
-}
 
-.gdpr-text {
-  font-size: 1rem;
-  color: #4d5a72;
-  line-height: 1.6;
-}
 
-.gdpr-text a { color: #0b162b; }
 
 .error-msg {
   color: #a92a1f;
@@ -1000,7 +961,7 @@ h1, h2, h3, h4 { letter-spacing: -.025em; text-wrap: balance; }
 .wizard-sidebar :focus-visible { outline-color: #8fb8ff; }
 .sidebar-logo { margin: 0 0 1.75rem -14px; padding: 0; border: 0; }
 .sidebar-logo img { width: 190px; height: auto; }
-h1.sidebar-title { margin: 0 0 1.75rem; color: #fff; font: 600 1.75rem/1.15 'Ubuntu', system-ui, sans-serif; letter-spacing: -.025em; }
+p.sidebar-title { margin: 0 0 1.75rem; color: #fff; font: 600 1.75rem/1.15 'Ubuntu', system-ui, sans-serif; letter-spacing: -.025em; }
 .step-indicator { position: relative; align-items: flex-start; margin: 0; padding: 0 0 1.35rem; border-radius: 0; background: none !important; color: #b7c4dc; }
 .step-indicator:not([data-step="5"])::after { content: ''; position: absolute; left: 17px; top: 40px; bottom: 4px; width: 2px; background: #263a5e; }
 .step-connector { display: none; }
@@ -1068,11 +1029,6 @@ h1.sidebar-title { margin: 0 0 1.75rem; color: #fff; font: 600 1.75rem/1.15 'Ubu
 .next-step-item { padding-block: .7rem; border-bottom: 1px solid #d9e0eb; }
 .next-step-item:last-child { border-bottom: 0; }
 .nsi-text { padding: 0; color: #0b162b; }
-.gdpr-wrap { border: 1.5px solid #8b97ac; border-radius: 10px; background: #fff; color: inherit; font: inherit; }
-.gdpr-checkbox { width: 24px; height: 24px; border-color: #8b97ac; border-radius: 6px; }
-.gdpr-checkbox.checked { background: #1261e8; }
-.gdpr-text { color: #0b162b; }
-.gdpr-text a { color: #1261e8; text-decoration: underline; }
 .success-check { animation: none; box-shadow: none; }
 .confirmation-wrap h2 { font-size: clamp(2.1rem, 3.9vw, 3.25rem); font-weight: 600; line-height: 1.07; }
 .order-ref { border: 0; border-radius: 10px; background: #dfeafd; color: #0b162b; font-family: inherit; }
@@ -1106,9 +1062,18 @@ h1.sidebar-title { margin: 0 0 1.75rem; color: #fff; font: 600 1.75rem/1.15 'Ubu
   .service-card-select .scs-check { display: none; }
   .service-card-select.selected { background: #1261e8; }
   .service-card-select.selected :is(h3, p, .scs-price, .scs-price strong) { color: #fff; }
-  .option-card, .deadline-card, .recap-deadline, .gdpr-wrap, .wizard-input, .wizard-textarea, .floating-quote, .order-ref, .btn { border-radius: 0; }
+  .option-card, .deadline-card, .recap-deadline, .wizard-input, .wizard-textarea, .floating-quote, .order-ref, .btn { border-radius: 0; }
   .wizard-nav { flex-wrap: wrap-reverse; gap: .75rem; }
   .wizard-nav .btn { flex: 1 1 100%; }
   .recap-list, .quote-card, .conf-summary, .next-steps { margin-inline: -1.25rem; padding: 1.5rem 1.25rem; border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* ---- Accessibilité et liens légaux ---- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -6rem; z-index: 200; padding: .8rem 1.2rem; background: #fff; color: #071226; font-weight: 600; }
+.skip:focus { top: 1rem; }
+.step-header h2:focus, .confirmation-wrap h2:focus { outline: none; }
+.legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.25rem; padding: 1.5rem; }
+.legal-links a { display: inline-flex; align-items: center; min-height: 44px; color: #4d5a72; font-size: 1rem; }
+.submit-note a { color: #0c4fc4; text-decoration: underline; }

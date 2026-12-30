@@ -28,10 +28,7 @@
             lastname: '',
             email: '',
             phone: '',
-            company: '',
-            website: '',
-            source: '',
-            gdpr: false
+            company: ''
         }
     };
 
@@ -218,6 +215,8 @@
         updateSidebar(n);
         updateMobileProgress(n);
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        const title = target && target.querySelector('h2');
+        if (title) title.focus({ preventScroll: true });
         updateFloatingQuote();
     }
 
@@ -260,6 +259,7 @@
         // Visual update
         document.querySelectorAll('.service-card-select').forEach(function (card) {
             card.classList.toggle('selected', card.dataset.service === serviceId);
+            card.setAttribute('aria-pressed', String(card.dataset.service === serviceId));
         });
 
         // Enable next button on step 1
@@ -289,6 +289,7 @@
             btn.type = 'button';
             btn.className = 'option-card' + (isSelected ? ' selected' : '');
             btn.dataset.optionId = opt.id;
+            btn.setAttribute('aria-pressed', String(isSelected));
             btn.innerHTML = [
                 '<div class="oc-icon"><i class="fa-solid ' + opt.icon + '"></i></div>',
                 '<div class="oc-info">',
@@ -304,6 +305,7 @@
                 // Toggle visual
                 const wasSelected = btn.classList.contains('selected');
                 btn.classList.toggle('selected', !wasSelected);
+                btn.setAttribute('aria-pressed', String(!wasSelected));
                 const checkbox = btn.querySelector('.oc-checkbox');
                 if (!wasSelected) {
                     checkbox.innerHTML = '<i class="fa-solid fa-check"></i>';
@@ -341,6 +343,7 @@
 
         document.querySelectorAll('.deadline-card').forEach(function (card) {
             card.classList.toggle('selected', card.dataset.deadline === type);
+            card.setAttribute('aria-pressed', String(card.dataset.deadline === type));
         });
 
         updateFloatingQuote();
@@ -441,11 +444,11 @@
                 const input = document.getElementById(inputId);
                 const err   = document.getElementById(errId);
                 if (!condition) {
-                    if (input) input.classList.add('error');
+                    if (input) { input.classList.add('error'); input.setAttribute('aria-invalid', 'true'); }
                     if (err)   err.classList.add('visible');
                     valid = false;
                 } else {
-                    if (input) input.classList.remove('error');
+                    if (input) { input.classList.remove('error'); input.removeAttribute('aria-invalid'); }
                     if (err)   err.classList.remove('visible');
                 }
             }
@@ -457,15 +460,6 @@
             checkField('client-firstname', 'err-firstname', firstname.trim().length > 0);
             checkField('client-lastname',  'err-lastname',  lastname.trim().length  > 0);
             checkField('client-email',     'err-email',     emailRegex.test(email.trim()));
-
-            // GDPR
-            const gdprErr = document.getElementById('err-gdpr');
-            if (!state.client.gdpr) {
-                if (gdprErr) gdprErr.classList.add('visible');
-                valid = false;
-            } else {
-                if (gdprErr) gdprErr.classList.remove('visible');
-            }
 
             return valid;
         }
@@ -483,8 +477,6 @@
         state.client.email     = (document.getElementById('client-email')     || {}).value || '';
         state.client.phone     = (document.getElementById('client-phone')     || {}).value || '';
         state.client.company   = (document.getElementById('client-company')   || {}).value || '';
-        state.client.website   = (document.getElementById('client-website')   || {}).value || '';
-        state.client.source    = (document.getElementById('client-source')    || {}).value || '';
     }
 
     function generateReference() {
@@ -529,8 +521,8 @@
         collectClientData();
         showSubmitError('');
     if (!validateStep(4)) {
-      const firstError = document.querySelector('#step-4 .wizard-input.error, #step-4 .error-msg.visible');
-      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const firstError = document.querySelector('#step-4 .wizard-input.error');
+      if (firstError) firstError.focus();
       return;
     }
 
@@ -665,29 +657,6 @@
                 selectDeadline(card.dataset.deadline);
             });
         });
-
-        // ── GDPR toggle
-        const gdprWrap = document.getElementById('gdprWrap');
-        const gdprCheckbox = document.getElementById('gdprCheckbox');
-        if (gdprWrap) {
-            gdprWrap.addEventListener('click', function () {
-                state.client.gdpr = !state.client.gdpr;
-                if (gdprCheckbox) {
-                    if (state.client.gdpr) {
-                        gdprCheckbox.classList.add('checked');
-                        gdprCheckbox.innerHTML = '<i class="fa-solid fa-check"></i>';
-                    } else {
-                        gdprCheckbox.classList.remove('checked');
-                        gdprCheckbox.innerHTML = '';
-                    }
-                }
-                // Hide GDPR error if now accepted
-                if (state.client.gdpr) {
-                    const gdprErr = document.getElementById('err-gdpr');
-                    if (gdprErr) gdprErr.classList.remove('visible');
-                }
-            });
-        }
 
         // ── Disable next button on step 1 until service selected
         const next1 = document.getElementById('next-1');

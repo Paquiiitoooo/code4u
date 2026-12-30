@@ -9,12 +9,13 @@
     <link rel="icon" type="image/png" href="assets/images/favicon-48.png" sizes="48x48">
     <meta name="theme-color" content="#071226">
     <link rel="stylesheet" href="assets/css/socle.css?v=5036c908">
-    <link rel="stylesheet" href="assets/css/commander.css?v=6f0e137a">
+    <link rel="stylesheet" href="assets/css/commander.css?v=3b499ecc">
 </head>
 <body>
+<a class="skip" href="#main-content">Aller au contenu</a>
 
 <!-- ── Mobile progress bar ─────────────────────────────────── -->
-<div class="mobile-progress" id="mobileProgress">
+<div class="mobile-progress" id="mobileProgress" role="region" aria-label="Progression">
     <a href="/" style="color:#4d5a72;font-size:1rem">Accueil</a>
     <div class="mobile-progress-bar">
         <div class="mobile-progress-fill" id="mobileProgressFill" style="width:20%"></div>
@@ -31,7 +32,7 @@
             <img src="assets/images/logo-ardoise.webp" width="640" height="109" alt="Code4U, accueil">
         </a>
 
-        <h1 class="sidebar-title">Votre estimation</h1>
+        <p class="sidebar-title">Votre estimation</p>
 
         <ul class="steps-list" id="stepsList">
 
@@ -94,57 +95,58 @@
     </aside>
 
     <!-- ── Wizard content ────────────────────────────────────── -->
-    <main class="wizard-content">
+    <main class="wizard-content" id="main-content">
+        <h1 class="visually-hidden">Estimer mon projet</h1>
 
         <!-- ══════════════════════════════════════════════════════
              STEP 1 — Type de projet
         ══════════════════════════════════════════════════════ -->
         <div class="wizard-step active" id="step-1">
             <div class="step-header">
-                <h2>Que <span style="white-space:nowrap">voulez-vous</span> faire&nbsp;?</h2>
+                <h2 tabindex="-1">Que <span style="white-space:nowrap">voulez-vous</span> faire&nbsp;?</h2>
                 <p>Choisissez le plus proche, on affinera ensemble.</p>
             </div>
 
             <div class="service-cards-grid">
 
                 <!-- Site Vitrine -->
-                <button class="service-card-select" data-service="vitrine">
+                <button class="service-card-select" type="button" aria-pressed="false" data-service="vitrine">
                     <h3>Site vitrine</h3>
                     <p class="scs-desc">Vos horaires, vos prix, vos photos</p>
                     <p class="scs-price">À partir de <strong>599 €</strong></p>
-                    <div class="scs-check"><i class="fa-solid fa-check"></i></div>
+                    <div class="scs-check"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
                 </button>
 
                 <!-- E-commerce -->
-                <button class="service-card-select" data-service="ecommerce">
+                <button class="service-card-select" type="button" aria-pressed="false" data-service="ecommerce">
                     <h3>Boutique en ligne</h3>
                     <p class="scs-desc">Vos clients commandent et paient en ligne</p>
                     <p class="scs-price">À partir de <strong>1 490 €</strong></p>
-                    <div class="scs-check"><i class="fa-solid fa-check"></i></div>
+                    <div class="scs-check"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
                 </button>
 
                 <!-- Application Web -->
-                <button class="service-card-select" data-service="webapp">
+                <button class="service-card-select" type="button" aria-pressed="false" data-service="webapp">
                     <h3>Application web</h3>
                     <p class="scs-desc">Espace client, suivi, outil interne</p>
                     <p class="scs-price">À partir de <strong>1 199 €</strong></p>
-                    <div class="scs-check"><i class="fa-solid fa-check"></i></div>
+                    <div class="scs-check"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
                 </button>
 
                 <!-- Application mobile -->
-                <button class="service-card-select" data-service="mobile_native">
+                <button class="service-card-select" type="button" aria-pressed="false" data-service="mobile_native">
                     <h3>Application mobile</h3>
                     <p class="scs-desc">Sur iPhone ou sur Android</p>
                     <p class="scs-price">À partir de <strong>1 990 €</strong></p>
-                    <div class="scs-check"><i class="fa-solid fa-check"></i></div>
+                    <div class="scs-check"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
                 </button>
 
                 <!-- Logiciel / Automatisation -->
-                <button class="service-card-select" data-service="logiciel">
+                <button class="service-card-select" type="button" aria-pressed="false" data-service="logiciel">
                     <h3>Automatisation, logiciel</h3>
                     <p class="scs-desc">Un programme fait la tâche à votre place</p>
                     <p class="scs-price">À partir de <strong>499 €</strong></p>
-                    <div class="scs-check"><i class="fa-solid fa-check"></i></div>
+                    <div class="scs-check"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
                 </button>
 
             </div>
@@ -163,7 +165,7 @@
         ══════════════════════════════════════════════════════ -->
         <div class="wizard-step" id="step-2">
             <div class="step-header">
-                <h2>De quoi <span style="white-space:nowrap">avez-vous</span> besoin&nbsp;?</h2>
+                <h2 tabindex="-1">De quoi <span style="white-space:nowrap">avez-vous</span> besoin&nbsp;?</h2>
                 <p>Le prix se met à jour à chaque option.</p>
             </div>
 
@@ -191,19 +193,19 @@
                 <p class="form-label" style="margin-top:0.25rem;">Choisissez la priorité de votre projet</p>
                 <div class="deadline-options">
 
-                    <button class="deadline-card selected" data-deadline="standard">
+                    <button class="deadline-card selected" type="button" aria-pressed="true" data-deadline="standard">
                         <div class="dc-name">Standard</div>
                         <div class="dc-sub">Délai recommandé</div>
                         <div class="dc-extra">inclus</div>
                     </button>
 
-                    <button class="deadline-card" data-deadline="accelerated">
+                    <button class="deadline-card" type="button" aria-pressed="false" data-deadline="accelerated">
                         <div class="dc-name">Accéléré</div>
                         <div class="dc-sub">2× plus rapide</div>
                         <div class="dc-extra">+30%</div>
                     </button>
 
-                    <button class="deadline-card" data-deadline="urgent">
+                    <button class="deadline-card" type="button" aria-pressed="false" data-deadline="urgent">
                         <div class="dc-name">Urgent</div>
                         <div class="dc-sub">Délai minimal</div>
                         <div class="dc-extra">+50%</div>
@@ -228,7 +230,7 @@
         ══════════════════════════════════════════════════════ -->
         <div class="wizard-step" id="step-3">
             <div class="step-header">
-                <h2>Voici votre estimation</h2>
+                <h2 tabindex="-1">Voici votre estimation</h2>
                 <p>Le devis officiel est calculé selon votre besoin exact.</p>
             </div>
 
@@ -238,7 +240,7 @@
                 <div class="recap-list">
                     <div class="recap-service">
                         <div class="recap-service-icon" id="recapServiceIcon">
-                            <i class="fa-solid fa-globe"></i>
+                            <i class="fa-solid fa-globe" aria-hidden="true"></i>
                         </div>
                         <div>
                             <div class="recap-service-name" id="recapServiceName">—</div>
@@ -272,7 +274,7 @@
                             <span id="qDeadlineExtra">inclus</span>
                         </div>
                         <div class="quote-line subtotal">
-                            <span>Total estimé HT</span>
+                            <span>Total estimé (TVA non applicable)</span>
                             <span id="qSubtotal">—</span>
                         </div>
                     </div>
@@ -305,7 +307,7 @@
         ══════════════════════════════════════════════════════ -->
         <div class="wizard-step" id="step-4">
             <div class="step-header">
-                <h2>Où vous envoyer le devis&nbsp;?</h2>
+                <h2 tabindex="-1">Où vous envoyer le devis&nbsp;?</h2>
                 <p>Gratuit, et sans engagement.</p>
             </div>
 
@@ -320,6 +322,7 @@
                         id="client-firstname"
                         placeholder="Jean"
                         autocomplete="given-name"
+                        required aria-describedby="err-firstname"
                     >
                     <span class="error-msg" id="err-firstname">Veuillez saisir votre prénom.</span>
                 </div>
@@ -333,6 +336,7 @@
                         id="client-lastname"
                         placeholder="Dupont"
                         autocomplete="family-name"
+                        required aria-describedby="err-lastname"
                     >
                     <span class="error-msg" id="err-lastname">Veuillez saisir votre nom.</span>
                 </div>
@@ -346,6 +350,7 @@
                         id="client-email"
                         placeholder="jean.dupont@entreprise.fr"
                         autocomplete="email"
+                        required aria-describedby="err-email"
                     >
                     <span class="error-msg" id="err-email">Veuillez saisir un email valide.</span>
                 </div>
@@ -374,42 +379,6 @@
                     >
                 </div>
 
-                <!-- Site web actuel -->
-                <div class="form-group">
-                    <label class="form-label" for="client-website">Site web actuel <span style="color:#4d5a72;font-size:0.8rem;">(facultatif)</span></label>
-                    <input
-                        type="url"
-                        class="wizard-input"
-                        id="client-website"
-                        placeholder="https://monsite.fr"
-                        autocomplete="url"
-                    >
-                </div>
-
-                <!-- Source -->
-                <div class="form-group">
-                    <label class="form-label" for="client-source">Comment nous avez-vous connu ?</label>
-                    <select class="wizard-input" id="client-source">
-                        <option value="">Sélectionnez une option</option>
-                        <option value="google">Google</option>
-                        <option value="bouche-a-oreille">Bouche à oreille</option>
-                        <option value="reseaux-sociaux">Réseaux sociaux</option>
-                        <option value="linkedin">LinkedIn</option>
-                        <option value="recommandation">Recommandation</option>
-                        <option value="autre">Autre</option>
-                    </select>
-                </div>
-
-                <!-- GDPR -->
-                <button type="button" class="gdpr-wrap full-width" id="gdprWrap">
-                    <div class="gdpr-checkbox" id="gdprCheckbox"></div>
-                    <span class="gdpr-text">
-                        J'accepte de recevoir mon devis et les communications de Code4U relatives à ma demande.
-                        Voir notre <a href="/politique-confidentialite" target="_blank" onclick="event.stopPropagation()">politique de confidentialité</a>.
-                    </span>
-                </button>
-                <span class="error-msg full-width" id="err-gdpr">Vous devez accepter les conditions pour continuer.</span>
-
             </div>
 
             <!-- Navigation -->
@@ -421,7 +390,7 @@
                     Recevoir mon devis gratuit
                 </button>
             </div>
-        <p class="submit-note">Gratuit et sans engagement. Rien n'est à payer maintenant.</p>
+        <p class="submit-note">Gratuit et sans engagement. Rien n'est à payer maintenant. Vos informations servent à préparer le devis et à ouvrir l’espace client qui permet de le suivre. <a href="/politique-confidentialite" target="_blank">Confidentialité</a></p>
         <p class="error-msg submit-error" id="submitError" role="alert"></p>
         </div>
 
@@ -432,10 +401,10 @@
             <div class="confirmation-wrap">
 
                 <div class="success-check">
-                    <i class="fa-solid fa-check"></i>
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
                 </div>
 
-                <h2>Demande envoyée</h2>
+                <h2 tabindex="-1">Demande envoyée</h2>
                 <p class="conf-subtitle">Merci pour votre confiance, <span id="confFirstname">cher client</span> !</p>
 
                 <div class="order-ref" id="orderRef">CODE4U-2026-0000</div>
@@ -464,46 +433,47 @@
                 </div>
 
                 <div class="next-steps">
-                    <h4><i class="fa-solid fa-list-check" style="margin-right:0.5rem"></i>Prochaines étapes</h4>
+                    <h3><i class="fa-solid fa-list-check" style="margin-right:0.5rem" aria-hidden="true"></i>Prochaines étapes</h3>
 
                     <div class="next-step-item">
-                        <div class="nsi-icon"><i class="fa-solid fa-check"></i></div>
+                        <div class="nsi-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
                         <div class="nsi-text">Votre demande est bien enregistrée</div>
                     </div>
 
                     <div class="next-step-item">
-                        <div class="nsi-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="nsi-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
                         <div class="nsi-text">Vous recevrez un email de confirmation dans quelques minutes</div>
                     </div>
 
                     <div class="next-step-item">
-                        <div class="nsi-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="nsi-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
                         <div class="nsi-text">Nous vous contactons sous 24h pour valider votre projet</div>
                     </div>
 
                     <div class="next-step-item">
-                        <div class="nsi-icon"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="nsi-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div>
                         <div class="nsi-text">Vous recevez votre devis officiel personnalisé</div>
                     </div>
 
                     <div class="next-step-item">
-                        <div class="nsi-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <div class="nsi-icon"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div>
                         <div class="nsi-text">Nous démarrons le développement après validation</div>
                     </div>
                 </div>
 
                 <div class="conf-actions">
                     <a href="/" class="btn btn-outline">
-                        <i class="fa-solid fa-house"></i> Retour à l'accueil
+                        <i class="fa-solid fa-house" aria-hidden="true"></i> Retour à l'accueil
                     </a>
                     <a href="index.html#contact" class="btn btn-primary">
-                        <i class="fa-solid fa-envelope"></i> Nous contacter
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i> Nous contacter
                     </a>
                 </div>
 
             </div>
         </div>
 
+        <nav class="legal-links" aria-label="Informations légales"><a href="/mentions-legales">Mentions légales</a><a href="/politique-confidentialite">Confidentialité</a><a href="/cookies">Cookies</a><a href="/cgu">CGU</a><a href="/cgv">CGV</a><a href="/retractation">Rétractation et remboursement</a></nav>
     </main><!-- /.wizard-content -->
 </div><!-- /.wizard-wrapper -->
 
@@ -513,6 +483,6 @@
     <div class="fq-price" id="floatingPrice">0 €</div>
 </div>
 
-<script src="assets/js/order-wizard.js?v=b1a09e34"></script>
+<script src="assets/js/order-wizard.js?v=3e980f1e"></script>
 </body>
 </html>

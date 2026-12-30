@@ -146,13 +146,3 @@ if ($mailSent) {
         'message' => 'Erreur lors de l\'envoi. Veuillez réessayer ou nous contacter directement.'
     ]);
 }
-
-// Log contact entry
-$logDir = __DIR__ . '/logs';
-if (!is_dir($logDir)) {
-    @mkdir($logDir, 0755, true);
-}
-$logEntry = date('Y-m-d H:i:s') . " | {$name} | {$email} | {$service}\n";
-@file_put_contents($logDir . '/contact_logs.txt', $logEntry, FILE_APPEND | LOCK_EX);
-?>
-

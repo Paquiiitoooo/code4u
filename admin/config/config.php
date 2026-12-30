@@ -114,8 +114,8 @@ define('STATS_RETENTION_DAYS', 365);
 // Timezone
 date_default_timezone_set('Europe/Paris');
 
-// Start session if not already started
-if (session_status() === PHP_SESSION_NONE) {
+// Session : inutile (et donc sans cookie) pour les points d'entrée publics qui définissent SANS_SESSION
+if (!defined('SANS_SESSION') && session_status() === PHP_SESSION_NONE) {
     session_name(SESSION_NAME);
     session_start();
 }

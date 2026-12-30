@@ -25,6 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respondJson(['success' => false, 'message' => 'Method not allowed'], 405);
 }
 
+define('SANS_SESSION', true);
+
 try {
     require_once __DIR__ . '/../config/config.php';
 } catch (Throwable $e) {

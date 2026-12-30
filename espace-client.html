@@ -12,8 +12,8 @@
     <link rel="stylesheet" href="assets/css/platform.css?v=f584b8ed">
     <link rel="stylesheet" href="assets/css/fonts.css?v=daa89866">
     <link rel="stylesheet" href="assets/css/fontawesome.min.css?v=d712b52e">
-    <link rel="stylesheet" href="assets/css/site.css?v=f872b5bf">
-    <link rel="stylesheet" href="assets/css/espace.css?v=10c289c3">
+    <link rel="stylesheet" href="assets/css/site.css?v=dcb14c04">
+    <link rel="stylesheet" href="assets/css/espace.css?v=84cdd800">
 </head>
 <body class="client-space-page">
     <div id="header-placeholder"></div>
@@ -59,6 +59,7 @@
                             <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
                             <button type="button" class="client-link-btn" id="forgotPasswordBtn" style="justify-self:center;border:0;background:transparent;padding:0.35rem 0">Mot de passe oublié ?</button>
                             <p class="client-form__msg" id="clientLoginMsg" role="status" aria-live="polite"></p>
+                                    <p class="form-privacy">Vos identifiants servent uniquement à ouvrir votre espace. La date et l’adresse IP de connexion sont gardées pour protéger le compte. <a href="/politique-confidentialite">Confidentialité</a></p>
                         </form>
                     </div>
 
@@ -435,6 +436,7 @@
                                     </div>
                                     <button class="btn btn-secondary" type="submit">Créer le ticket</button>
                                     <p class="client-form__msg" id="clientTicketMsg" role="status" aria-live="polite"></p>
+                                    <p class="form-privacy">Ces informations servent uniquement à traiter votre demande. N’y mettez pas de mot de passe. <a href="/politique-confidentialite">Confidentialité</a></p>
                                 </form>
                             </article>
                         </div>
@@ -505,6 +507,7 @@
                                     </div>
                                     <p class="client-form__msg" id="clientProfileMsg" role="status" aria-live="polite"></p>
                                     <button class="btn btn-primary" type="submit">Enregistrer mes coordonnées</button>
+                                    <p class="form-privacy">Ces coordonnées servent à vos devis et factures, et à vous joindre. <a href="/politique-confidentialite">Confidentialité</a></p>
                                 </form>
                             </article>
 
@@ -545,11 +548,11 @@
     </main>
 
     <!-- Modal dialog ── remplace window.confirm / window.prompt / window.alert -->
-    <dialog id="client-modal" class="client-modal">
+    <dialog id="client-modal" class="client-modal" aria-labelledby="modalTitle">
         <div class="client-modal__box">
             <button class="client-modal__close" type="button" id="modalCloseBtn" aria-label="Fermer">✕</button>
             <div class="client-modal__icon" id="modalIcon" aria-hidden="true"></div>
-            <h3 class="client-modal__title" id="modalTitle"></h3>
+            <h2 class="client-modal__title" id="modalTitle"></h2>
             <div class="client-modal__body" id="modalBody"></div>
             <div class="client-modal__form" id="modalForm"></div>
             <div class="client-modal__actions" id="modalActions"></div>
@@ -562,8 +565,8 @@
     <div id="footer-placeholder"></div>
 
     <script src="assets/js/template-loader.js?v=ac674181"></script>
-    <script src="assets/js/main.js?v=dac1c196" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="assets/js/main.js?v=8fc57dcd" defer></script>
+    <script src="assets/js/jspdf.umd.min.js?v=98ccf17a" defer></script>
     <script src="assets/js/client-invoice-pdf.js?v=f0770f25"></script>
     <script>
         (function () {
@@ -668,7 +671,8 @@
                     formEl.hidden = false;
                     opts.fields.forEach(function (field) {
                         var label = document.createElement('label');
-                        label.textContent = field.label;
+                        label.textContent = field.type === 'checkbox' ? '' : field.label;
+                        if (field.type === 'checkbox') label.className = 'client-modal__check';
                         var input = document.createElement(field.tag || 'input');
                         input.type = field.type || 'text';
                         input.id = 'modal-field-' + field.name;
@@ -686,6 +690,7 @@
                             });
                         }
                         label.appendChild(input);
+                        if (field.type === 'checkbox') label.appendChild(document.createTextNode(field.label));
                         formEl.appendChild(label);
                     });
                 }
@@ -709,7 +714,7 @@
                             var values = {};
                             opts.fields.forEach(function (field) {
                                 var el = document.getElementById('modal-field-' + field.name);
-                                if (el) values[field.name] = el.value;
+                                if (el) values[field.name] = field.type === 'checkbox' ? el.checked : el.value;
                             });
                             closeModal(values);
                         } else {
@@ -884,14 +889,13 @@
                     + '.totals .ttc{border-top:2px solid #1877F2;border-bottom:0;margin-top:4px;padding-top:10px;font-size:17px;color:#0c44ae}'
                     + '.legal{margin-top:18px;font-size:11px;color:#6c757d}'
                     + '.notes{margin-top:14px;font-size:12px;white-space:pre-wrap}'
-                    + '.stamp{position:absolute;top:300px;right:60px;transform:rotate(-14deg);border:3px solid #1f9d6b;color:#1f9d6b;border-radius:10px;padding:8px 22px;font-size:38px;font-weight:800;letter-spacing:.06em;text-align:center;opacity:.92;box-shadow:inset 0 0 0 2px #1f9d6b;font-family:IBM Plex Sans,Public Sans,sans-serif}'
+                    + '.stamp{position:absolute;top:300px;right:60px;transform:rotate(-14deg);border:3px solid #1f9d6b;color:#1f9d6b;border-radius:10px;padding:8px 22px;font-size:38px;font-weight:800;letter-spacing:.06em;text-align:center;opacity:.92;box-shadow:inset 0 0 0 2px #1f9d6b;font-family:system-ui,sans-serif}'
                     + '.stamp small{display:block;font-size:12px;font-weight:600;letter-spacing:0}'
                     + '.toolbar{max-width:780px;margin:0 auto 16px;text-align:right}'
                     + '.toolbar button{font:inherit;font-weight:700;border:0;background:#1877F2;color:#fff;border-radius:8px;padding:10px 18px;cursor:pointer}'
                     + '@media print{.toolbar{display:none}body{padding:0}}';
 
                 var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + esc(title) + '</title>'
-                    + '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">'
                     + '<style>' + css + '</style></head><body>'
                     + '<div class="toolbar"><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>'
                     + '<div class="sheet">'
@@ -1566,8 +1570,8 @@
                     var p = subscriptionPrice(hours, commitmentMonths);
                     var confirmed = await openConfirm(
                         'Confirmer votre abonnement',
-                        '<strong>' + hours + ' h / mois</strong><br>' + esc(p.commitmentLabel) + '<br><br>Tarif : <strong>' + p.rate.toFixed(2).replace('.', ',') + ' € TTC/h</strong><br>Soit <strong>' + p.monthly + ' € TTC / mois</strong><br><br>Vous serez redirigé vers Stripe pour le paiement mensuel sécurisé.',
-                        { icon: 'fa-lock', confirmLabel: 'Continuer vers le paiement' }
+                        '<strong>' + hours + ' h / mois</strong><br>' + esc(p.commitmentLabel) + '<br><br>Tarif : <strong>' + p.rate.toFixed(2).replace('.', ',') + ' € TTC/h</strong><br>Soit <strong>' + p.monthly + ' € TTC / mois</strong>, reconduit chaque mois jusqu’à résiliation.<br><br>Particulier : vous avez 14 jours pour renoncer au contrat. <a href="/retractation" target="_blank">Rétractation et remboursement</a> · <a href="/cgv" target="_blank">CGV</a><br><br>Vous serez redirigé vers Stripe pour le paiement.',
+                        { icon: 'fa-lock', confirmLabel: 'Continuer vers le paiement', fields: [{ name: 'start_now', type: 'checkbox', label: 'Je demande que le support commence dès le paiement, sans attendre la fin des 14 jours. Si je renonce au contrat, je paie la part déjà fournie.' }] }
                     );
                     if (!confirmed) return;
                     var configMsg = document.getElementById('subConfigMsg');
@@ -1575,7 +1579,7 @@
                     button.disabled = true;
                     button.textContent = 'Traitement…';
                     try {
-                        var createResp = await api('create-subscription', { hours: hours, commitment_months: commitmentMonths });
+                        var createResp = await api('create-subscription', { hours: hours, commitment_months: commitmentMonths, start_now: confirmed.start_now === true });
                         if (createResp && createResp.pay_url) {
                             window.location.href = createResp.pay_url;
                         } else {
