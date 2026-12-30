@@ -1495,7 +1495,6 @@ function portalCreateSubscription(PDO $db, array $client, array $input) {
     }
     $commitmentMonths = (int)($input['commitment_months'] ?? 0);
     $price = portalSubscriptionPrice($hours, $commitmentMonths);
-    $startNow = ($input['start_now'] ?? false) === true;
     $token = bin2hex(random_bytes(16));
     $planName = 'Support ' . $price['hours'] . ' h / mois' . ($price['commitment_months'] ? ' - engagement 12 mois' : ' - sans engagement');
     $optionsJson = json_encode([
@@ -1503,8 +1502,6 @@ function portalCreateSubscription(PDO $db, array $client, array $input) {
         'commitment_label' => $price['commitment_label'],
         'rate_ttc' => $price['rate'],
         'stripe_checkout' => true,
-        // Preuve de la demande de démarrage avant la fin du délai de rétractation (consommateurs).
-        'start_now_requested_at' => $startNow ? date('c') : null,
     ], JSON_UNESCAPED_UNICODE);
     $stripeSelect = portalColumnExists($db, 'support_subscriptions', 'stripe_subscription_id') ? ', stripe_subscription_id' : ', NULL AS stripe_subscription_id';
     $existingStmt = $db->prepare("
@@ -1547,7 +1544,7 @@ function portalCreateSubscription(PDO $db, array $client, array $input) {
             ':options' => $optionsJson,
             ':token' => $token,
         ]);
-        portalSendSubscriptionSummary($client, $planName, $price, $startNow);
+        portalSendSubscriptionSummary($client, $planName, $price);
         return ['success' => true, 'pricing' => $price, 'subscription_id' => (int)$existing['id'], 'pay_url' => portalPublicSignBase() . '/checkout.html?type=subscription&token=' . $token];
     }
     // status 'paused' = en attente de paiement ; le webhook Stripe le passe en 'active'.
@@ -1569,20 +1566,16 @@ function portalCreateSubscription(PDO $db, array $client, array $input) {
         ':token' => $token,
     ]);
     $newId = (int)$db->lastInsertId();
-    portalSendSubscriptionSummary($client, $planName, $price, $startNow);
+    portalSendSubscriptionSummary($client, $planName, $price);
     return ['success' => true, 'pricing' => $price, 'subscription_id' => $newId, 'pay_url' => portalPublicSignBase() . '/checkout.html?type=subscription&token=' . $token];
 }
 
-/** Récapitulatif envoyé avant le paiement : prix, durée, droit de rétractation. Une copie part à Code4U. */
-function portalSendSubscriptionSummary(array $client, $planName, array $price, $startNow) {
+/** Récapitulatif envoyé avant le paiement : prix, durée, CGV. Une copie part à Code4U. */
+function portalSendSubscriptionSummary(array $client, $planName, array $price) {
     $body = '<p>Votre demande d’abonnement est prête. Elle devient définitive après votre paiement.</p>'
         . '<ul><li>' . htmlspecialchars($planName, ENT_QUOTES, 'UTF-8') . '</li>'
         . '<li>' . portalMoney($price['monthly']) . ' par mois, reconduit jusqu’à résiliation (espace client, onglet Abonnement)</li>'
-        . '<li>Début du support avant la fin des 14 jours : <strong>' . ($startNow ? 'demandé' : 'non demandé') . '</strong></li></ul>'
-        . '<p>Si vous êtes un particulier, vous avez 14 jours après la conclusion du contrat pour y renoncer, sans donner de raison'
-        . ($startNow ? '. La part du service déjà fournie reste due' : '') . '. '
-        . '<a href="https://code4u.fr/retractation">Renoncer au contrat ici</a>. Formulaire type sur la même page. '
-        . '<a href="https://code4u.fr/cgv">Conditions générales de vente</a>.</p>';
+        . '</ul><p>Service réservé aux professionnels, soumis aux <a href="https://code4u.fr/cgv">conditions générales de vente</a>.</p>';
     portalSendClientMail($client, 'Votre abonnement support Code4U : récapitulatif', 'Récapitulatif de votre abonnement', $body);
     portalSendInternalMail('Abonnement support en attente de paiement', 'Nouvelle demande d’abonnement',
         '<p>Client : ' . htmlspecialchars((string)($client['email'] ?? ''), ENT_QUOTES, 'UTF-8') . '</p>' . $body);

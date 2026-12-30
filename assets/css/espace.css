@@ -50,7 +50,3 @@ body, [data-theme="dark"] .client-space-page { background: var(--paper); }
 .chatbot-toggle::before, .chatbot-toggle::after { content: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 [data-theme="dark"] body .btn:is(.btn-primary, .btn-submit, [data-cta="header_devis"]), [data-theme="dark"] .member-section .btn-submit { background: var(--blue) !important; color: #fff !important; }
-
-/* ---- Mentions légales sous les formulaires ---- */
-.client-modal__form .client-modal__check { display: flex; align-items: flex-start; gap: .7rem; font-weight: 400; line-height: 1.45; text-align: left; }
-.client-modal__form .client-modal__check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #1261e8; }

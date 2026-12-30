@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="assets/css/fonts.css?v=daa89866">
     <link rel="stylesheet" href="assets/css/fontawesome.min.css?v=d712b52e">
     <link rel="stylesheet" href="assets/css/site.css?v=dcb14c04">
-    <link rel="stylesheet" href="assets/css/espace.css?v=84cdd800">
+    <link rel="stylesheet" href="assets/css/espace.css?v=10c289c3">
 </head>
 <body class="client-space-page">
     <div id="header-placeholder"></div>
@@ -671,8 +671,7 @@
                     formEl.hidden = false;
                     opts.fields.forEach(function (field) {
                         var label = document.createElement('label');
-                        label.textContent = field.type === 'checkbox' ? '' : field.label;
-                        if (field.type === 'checkbox') label.className = 'client-modal__check';
+                        label.textContent = field.label;
                         var input = document.createElement(field.tag || 'input');
                         input.type = field.type || 'text';
                         input.id = 'modal-field-' + field.name;
@@ -690,7 +689,6 @@
                             });
                         }
                         label.appendChild(input);
-                        if (field.type === 'checkbox') label.appendChild(document.createTextNode(field.label));
                         formEl.appendChild(label);
                     });
                 }
@@ -714,7 +712,7 @@
                             var values = {};
                             opts.fields.forEach(function (field) {
                                 var el = document.getElementById('modal-field-' + field.name);
-                                if (el) values[field.name] = field.type === 'checkbox' ? el.checked : el.value;
+                                if (el) values[field.name] = el.value;
                             });
                             closeModal(values);
                         } else {
@@ -1570,8 +1568,8 @@
                     var p = subscriptionPrice(hours, commitmentMonths);
                     var confirmed = await openConfirm(
                         'Confirmer votre abonnement',
-                        '<strong>' + hours + ' h / mois</strong><br>' + esc(p.commitmentLabel) + '<br><br>Tarif : <strong>' + p.rate.toFixed(2).replace('.', ',') + ' € TTC/h</strong><br>Soit <strong>' + p.monthly + ' € TTC / mois</strong>, reconduit chaque mois jusqu’à résiliation.<br><br>Particulier : vous avez 14 jours pour renoncer au contrat. <a href="/retractation" target="_blank">Rétractation et remboursement</a> · <a href="/cgv" target="_blank">CGV</a><br><br>Vous serez redirigé vers Stripe pour le paiement.',
-                        { icon: 'fa-lock', confirmLabel: 'Continuer vers le paiement', fields: [{ name: 'start_now', type: 'checkbox', label: 'Je demande que le support commence dès le paiement, sans attendre la fin des 14 jours. Si je renonce au contrat, je paie la part déjà fournie.' }] }
+                        '<strong>' + hours + ' h / mois</strong><br>' + esc(p.commitmentLabel) + '<br><br>Tarif : <strong>' + p.rate.toFixed(2).replace('.', ',') + ' € TTC/h</strong><br>Soit <strong>' + p.monthly + ' € TTC / mois</strong>, reconduit chaque mois jusqu’à résiliation.<br><br>Service réservé aux professionnels, soumis aux <a href="/cgv" target="_blank">CGV</a>.<br><br>Vous serez redirigé vers Stripe pour le paiement.',
+                        { icon: 'fa-lock', confirmLabel: 'Continuer vers le paiement' }
                     );
                     if (!confirmed) return;
                     var configMsg = document.getElementById('subConfigMsg');
@@ -1579,7 +1577,7 @@
                     button.disabled = true;
                     button.textContent = 'Traitement…';
                     try {
-                        var createResp = await api('create-subscription', { hours: hours, commitment_months: commitmentMonths, start_now: confirmed.start_now === true });
+                        var createResp = await api('create-subscription', { hours: hours, commitment_months: commitmentMonths });
                         if (createResp && createResp.pay_url) {
                             window.location.href = createResp.pay_url;
                         } else {
