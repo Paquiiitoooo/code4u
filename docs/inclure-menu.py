@@ -15,6 +15,7 @@ PAGES = [
     '404', 'a-propos', 'application-mobile', 'application-web', 'boutique-en-ligne', 'cgv',
     'cgu', 'connexion-erp', 'contact', 'cookies', 'digitalisation', 'donnees', 'index', 'logiciel',
     'mentions-legales', 'politique-confidentialite', 'realisations', 'realisation-and-studio', 'retractation', 'tarifs', 'web',
+    'prix-logiciel-sur-mesure', 'automatiser-taches-repetitives', 'logiciel-sur-mesure-ou-saas',
 ]
 
 def numeroter(html):
